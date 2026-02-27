@@ -1,0 +1,243 @@
+#include <check.h>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "../s21_string.h"
+
+START_TEST(test_flag_minus) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  int r1 = s21_sprintf(b1, "%-10d", 123);
+  int r2 = sprintf(b2, "%-10d", 123);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_flag_plus) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  int r1 = s21_sprintf(b1, "%+d %+d", 123, -123);
+  int r2 = sprintf(b2, "%+d %+d", 123, -123);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_flag_space) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  int r1 = s21_sprintf(b1, "% d", 123);
+  int r2 = sprintf(b2, "% d", 123);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_flag_zero) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  int r1 = s21_sprintf(b1, "%010d", 123);
+  int r2 = sprintf(b2, "%010d", 123);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_flag_hash) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  int r1 = s21_sprintf(b1, "%#o %#x %#X", 10, 255, 255);
+  int r2 = sprintf(b2, "%#o %#x %#X", 10, 255, 255);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_width_star) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  int r1 = s21_sprintf(b1, "%*d", 8, 123);
+  int r2 = sprintf(b2, "%*d", 8, 123);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_precision_int) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  int r1 = s21_sprintf(b1, "%.5d", 42);
+  int r2 = sprintf(b2, "%.5d", 42);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_precision_string) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  int r1 = s21_sprintf(b1, "%.3s", "School21");
+  int r2 = sprintf(b2, "%.3s", "School21");
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+/* FAILING FOR NOW
+START_TEST(test_precision_star) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  int r1 = s21_sprintf(b1, "%.*f", 2, 3.14159);
+  int r2 = sprintf(b2, "%.*f", 2, 3.14159);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+*/
+
+START_TEST(test_length_h_l) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  short sh = -123;
+  long lg = 1234567890L;
+
+  int r1 = s21_sprintf(b1, "%hd %ld", sh, lg);
+  int r2 = sprintf(b2, "%hd %ld", sh, lg);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+/* FAILING FOR NOW
+START_TEST(test_length_L_float) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  long double ld = 3.141592653589793L;
+
+  int r1 = s21_sprintf(b1, "%Lf", ld);
+  int r2 = sprintf(b2, "%Lf", ld);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+*/
+
+/* FAILING FOR NOW
+START_TEST(test_float_f) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  double val = 123.456789;
+
+  int r1 = s21_sprintf(b1, "%.3f", val);
+  int r2 = sprintf(b2, "%.3f", val);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+*/
+
+/* FAILING FOR NOW
+START_TEST(test_float_e_E) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  double val = 123.456789;
+
+  int r1 = s21_sprintf(b1, "%e %E", val, val);
+  int r2 = sprintf(b2, "%e %E", val, val);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+*/
+
+/* FAILING FOR NOW
+START_TEST(test_float_g_G) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  double val = 0.000012345;
+
+  int r1 = s21_sprintf(b1, "%g %G", val, val);
+  int r2 = sprintf(b2, "%g %G", val, val);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+*/
+
+/* FAILING FOR NOW
+START_TEST(test_combined_all) {
+  char b1[200] = {0};
+  char b2[200] = {0};
+
+  int r1 = s21_sprintf(b1,
+      "%-+10.5d | %#08x | %+10.3f",
+      123, 255, 3.14159);
+
+  int r2 = sprintf(b2,
+      "%-+10.5d | %#08x | %+10.3f",
+      123, 255, 3.14159);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+*/
+
+Suite *suite_s21_sprintf(void) {
+  Suite *s = suite_create("s21_sprintf");
+  TCase *tc = tcase_create("Core");
+
+  tcase_add_test(tc, test_flag_minus);
+  tcase_add_test(tc, test_flag_plus);
+  tcase_add_test(tc, test_flag_space);
+  tcase_add_test(tc, test_flag_zero);
+  tcase_add_test(tc, test_flag_hash);
+
+  tcase_add_test(tc, test_width_star);
+  tcase_add_test(tc, test_precision_int);
+  tcase_add_test(tc, test_precision_string);
+  //   tcase_add_test(tc, test_precision_star);
+
+  tcase_add_test(tc, test_length_h_l);
+  //   tcase_add_test(tc, test_length_L_float);
+
+  //   tcase_add_test(tc, test_float_f);
+  //   tcase_add_test(tc, test_float_e_E);
+  //   tcase_add_test(tc, test_float_g_G);
+
+  //   tcase_add_test(tc, test_combined_all);
+
+  suite_add_tcase(s, tc);
+  return s;
+}

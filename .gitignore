@@ -50,3 +50,9 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
+
+# Own patterns
+build
+coverage
+*.gc*
+*.o
