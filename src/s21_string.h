@@ -5,6 +5,7 @@
 
 typedef unsigned char byte;
 typedef unsigned long s21_size;
+typedef unsigned char flag;
 
 /*
  * Finds value in string
@@ -183,7 +184,7 @@ char *strrchr(const char *str, int c);
 char *strstr(const char *haystack, const char *needle);
 char *strtok(char *str, const char *delim);
 
-int s21_sscanf(const char *str, const char *format, ...);
+int sscanf(const char *str, const char *format, ...);
 
 /**
  * @brief Copies a block of memory from one location to another, correctly

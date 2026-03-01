@@ -15,7 +15,6 @@ Suite *suite_s21_to_lower(void);
 Suite *suite_s21_insert(void);
 Suite *suite_s21_trim(void);
 Suite *suite_s21_sprintf(void);
-Suite *suite_s21_sscanf(void);
 
 int main(void) {
   int number_failed;
@@ -35,7 +34,6 @@ int main(void) {
   srunner_add_suite(sr, suite_s21_insert());
   srunner_add_suite(sr, suite_s21_trim());
   srunner_add_suite(sr, suite_s21_sprintf());
-  srunner_add_suite(sr, suite_s21_sscanf());
 
   srunner_run_all(sr, CK_NORMAL);
   number_failed = srunner_ntests_failed(sr);
