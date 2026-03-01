@@ -183,7 +183,7 @@ char *strrchr(const char *str, int c);
 char *strstr(const char *haystack, const char *needle);
 char *strtok(char *str, const char *delim);
 
-int sscanf(const char *str, const char *format, ...);
+int s21_sscanf(const char *str, const char *format, ...);
 
 /**
  * @brief Copies a block of memory from one location to another, correctly

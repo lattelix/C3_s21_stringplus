@@ -173,6 +173,8 @@ void *s21_trim(const char *src, const char *trim_chars) {
   return result;
 }
 
+int s21_sscanf(const char *str, const char *format, ...){return 0;}
+
 void s21_memmove(char *dest, const char *src, s21_size n) {
   if (dest < src) {
     for (s21_size i = 0; i < n; i++) dest[i] = src[i];
