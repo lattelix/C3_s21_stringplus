@@ -172,45 +172,7 @@ void *s21_trim(const char *src, const char *trim_chars) {
   };
   return result;
 }
-typedef struct {
-  flag c;
-  flag d;
-  flag i; //10, 8 or 16
-  flag e;
-  flag fg;
-  flag o;
-  flag s;
-  flag u;
-  flag x;
-  flag p;
-  flag n;
-  flag percent;
-  s21_size width;
-  byte width_as_argument;
-  unsigned char length;
-} _sscanf_format_t;
 
-static s21_size _s21_countschar(const char* str, int c) {
-  s21_size result = 0;
-  while (*(str)) {
-    // if (*(str)==c && *(str+1)!=c) result++;
-    putchar(*str);
-    str++;
-  };
-  return result;
-}
-
-int s21_sscanf(const char *str, const char *format, ...){
-  _sscanf_format_t a = {0};
-  a.c = 1;
-  return _s21_countschar(str, '%');
-}
-
-
-<<<<<<< HEAD
-
-=======
->>>>>>> parent of 508cda0 (develop: added sscanf tests)
 void s21_memmove(char *dest, const char *src, s21_size n) {
   if (dest < src) {
     for (s21_size i = 0; i < n; i++) dest[i] = src[i];
