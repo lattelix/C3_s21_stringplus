@@ -34,10 +34,10 @@ $(LIB_A): $(LIB_OBJ)
 	ar rcs $@ $^
 
 $(TESTS_DIR)/%.o: $(TESTS_DIR)/%.c | $(TARGET_DIR)
-	$(CC) --coverage $(CFLAGS)  -c $< -o $@
+	$(CC) $(CFLAGS)  -c $< -o $@
 
 $(TARGET_DIR)/s21_string_tests.o: $(MAIN_TEST) | $(TARGET_DIR)
-	$(CC) --coverage $(CFLAGS)  -c $< -o $@ 
+	$(CC) $(CFLAGS)  -c $< -o $@ 
 
 $(TEST_EXEC): $(TARGET_DIR)/s21_string_tests.o $(TEST_OBJECTS) $(LIB_A)
 	$(CC) $(CFLAGS) $(LDFLAGS) $^ $(LIBS) -o $@

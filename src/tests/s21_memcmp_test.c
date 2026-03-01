@@ -93,9 +93,14 @@ START_TEST(test_memcmp_vs_std) {
   int my_result = s21_memcmp(str1, str2, n);
   ck_assert_int_eq(my_result, std_result);
 
-  str2[5] = 'X';
-  std_result = memcmp(str1, str2, n);
-  my_result = s21_memcmp(str1, str2, n);
+  char str3[] = "Hello, world!";
+  char str4[] = "Hello, rowld!";
+  std_result = memcmp(str3, str4, n);
+  my_result = s21_memcmp(str3, str4, n);
+  ck_assert_int_eq(my_result, std_result);
+
+  std_result = memcmp(str4, str3, n);
+  my_result = s21_memcmp(str4, str3, n);
   ck_assert_int_eq(my_result, std_result);
 }
 END_TEST
