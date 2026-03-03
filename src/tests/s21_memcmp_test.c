@@ -96,7 +96,7 @@ START_TEST(test_memcmp_vs_std) {
   s21_size n = strlen(str1) + 1;
   int std_result = memcmp(str1, str2, n);
   int my_result = s21_memcmp(str1, str2, n);
-  ck_assert_int_eq(sign(my_result), sign(std_result));
+  ck_assert_int_eq(sign(my_result), sign(std_result) );
 
   char str3[] = "Hello, world!";
   char str4[] = "Hello, rowld!";
