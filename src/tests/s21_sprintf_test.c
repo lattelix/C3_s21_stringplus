@@ -214,9 +214,9 @@ START_TEST(test_combined_all) {
 END_TEST
 */
 
-Suite *suite_s21_sprintf(void) {
-  Suite *s = suite_create("s21_sprintf");
-  TCase *tc = tcase_create("Core");
+Suite* suite_s21_sprintf(void) {
+  Suite* s = suite_create("s21_sprintf");
+  TCase* tc = tcase_create("Core");
 
   tcase_add_test(tc, test_flag_minus);
   tcase_add_test(tc, test_flag_plus);
