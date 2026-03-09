@@ -1,5 +1,6 @@
 #include "s21_string.h"
 
+#include <math.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -180,7 +181,7 @@ void s21_memmove(char *dest, const char *src, s21_size n) {
     for (s21_size i = n; i > 0; i--) dest[i - 1] = src[i - 1];
   }
 }
-//TODO: сделать все для float типов + поддержку флагов e,E,G
+
 typedef struct {
   int flag_minus;
   int flag_plus;
@@ -196,10 +197,9 @@ typedef struct {
   char spec;
 } _format_t;
 
-//TODO define inner func as static?
-int _is_digit(char c) { return c >= '0' && c <= '9'; }
+static int _is_digit(char c) { return c >= '0' && c <= '9'; }
 
-void _reverse(char *str) {
+static void _reverse(char *str) {
   int i = 0, j = s21_strlen(str) - 1;
   while (i < j) {
     char tmp = str[i];
@@ -208,7 +208,7 @@ void _reverse(char *str) {
   }
 }
 
-void _utoa_base(uint64_t value, int base, char *buf, int upper) {
+static void _utoa_base(uint64_t value, int base, char *buf, int upper) {
   int i = 0;
   if (value == 0) {
     buf[i++] = '0';
@@ -226,7 +226,7 @@ void _utoa_base(uint64_t value, int base, char *buf, int upper) {
   _reverse(buf);
 }
 
-const char *_parse_flags(const char *f, _format_t *fs) {
+static const char *_parse_flags(const char *f, _format_t *fs) {
   while (*f) {
     if (*f == '-')
       fs->flag_minus = 1;
@@ -245,7 +245,7 @@ const char *_parse_flags(const char *f, _format_t *fs) {
   return f;
 }
 
-const char *_parse_width(const char *f, _format_t *fs, va_list args) {
+static const char *_parse_width(const char *f, _format_t *fs, va_list args) {
   if (*f == '*') {
     fs->width = va_arg(args, int);
     if (fs->width < 0) {
@@ -262,7 +262,8 @@ const char *_parse_width(const char *f, _format_t *fs, va_list args) {
   return f;
 }
 
-const char *_parse_precision(const char *f, _format_t *fs, va_list args) {
+static const char *_parse_precision(const char *f, _format_t *fs,
+                                    va_list args) {
   if (*f == '.') {
     f++;
     fs->precision_specified = 1;
@@ -279,7 +280,7 @@ const char *_parse_precision(const char *f, _format_t *fs, va_list args) {
   return f;
 }
 
-const char *_parse_length(const char *f, _format_t *fs) {
+static const char *_parse_length(const char *f, _format_t *fs) {
   if (*f == 'h' || *f == 'l' || *f == 'L') {
     fs->length = *f;
     f++;
@@ -287,7 +288,7 @@ const char *_parse_length(const char *f, _format_t *fs) {
   return f;
 }
 
-int _apply_width(char *dst, _format_t *fs, char *buf) {
+static int _apply_width(char *dst, _format_t *fs, char *buf) {
   int len = s21_strlen(buf);
   int pad = fs->width > len ? fs->width - len : 0;
   int written = 0;
@@ -307,44 +308,307 @@ int _apply_width(char *dst, _format_t *fs, char *buf) {
   return written;
 }
 
-int _format_integer(char *dst, _format_t *fs, uint64_t value, int negative,
-                    int base, int upper) {
+static void _float_to_str(char *buf, _format_t *fs, long double value) {
+  if (!fs->precision_specified) fs->precision = 6;
+
+  long long int_part = (long long)value;
+  long double frac = value - int_part;
+
+  long double round = 0.5;
+  for (int i = 0; i < fs->precision; i++) round /= 10.0;
+
+  frac += round;
+
+  if (frac >= 1.0) {
+    int_part++;
+    frac -= 1.0;
+  }
+
+  char intbuf[64];
+  _utoa_base(int_part, 10, intbuf, 0);
+
+  int pos = 0;
+
+  int len = s21_strlen(intbuf);
+  s21_memcpy(buf + pos, intbuf, len);
+  pos += len;
+
+  if (fs->precision > 0 || fs->flag_hash) buf[pos++] = '.';
+
+  for (int i = 0; i < fs->precision; i++) {
+    frac *= 10;
+    int digit = (int)frac;
+    buf[pos++] = '0' + digit;
+    frac -= digit;
+  }
+
+  buf[pos] = '\0';
+}
+
+static int _format_float(char *dst, _format_t *fs, long double value,
+                         int negative) {
   char num[256];
-  char buf[256];
-  _utoa_base(value, base, num, upper);
+
+  _float_to_str(num, fs, value);
+
+  char buf[512];
+  int pos = 0;
+
+  if (negative)
+    buf[pos++] = '-';
+  else if (fs->flag_plus)
+    buf[pos++] = '+';
+  else if (fs->flag_space)
+    buf[pos++] = ' ';
 
   int len = s21_strlen(num);
+  s21_memcpy(buf + pos, num, len);
+  pos += len;
+
+  buf[pos] = '\0';
+
+  return _apply_width(dst, fs, buf);
+}
+
+static int _format_exp(char *dst, _format_t *fs, long double value,
+                       int negative, int upper) {
+  if (!fs->precision_specified) fs->precision = 6;
+
+  int exp = 0;
+
+  if (value != 0.0) {
+    while (value >= 10.0) {
+      value /= 10.0;
+      exp++;
+    }
+
+    while (value < 1.0) {
+      value *= 10.0;
+      exp--;
+    }
+  }
+
+  char num[256];
+  _float_to_str(num, fs, value);
+
+  char buf[512];
+  int pos = 0;
+
+  if (negative)
+    buf[pos++] = '-';
+  else if (fs->flag_plus)
+    buf[pos++] = '+';
+  else if (fs->flag_space)
+    buf[pos++] = ' ';
+
+  int len = s21_strlen(num);
+  s21_memcpy(buf + pos, num, len);
+  pos += len;
+
+  char e = upper ? 'E' : 'e';
+
+  int abs_exp = exp < 0 ? -exp : exp;
+
+  buf[pos++] = e;
+  buf[pos++] = exp >= 0 ? '+' : '-';
+  buf[pos++] = '0' + abs_exp / 10;
+  buf[pos++] = '0' + abs_exp % 10;
+
+  buf[pos] = '\0';
+
+  return _apply_width(dst, fs, buf);
+}
+
+static int _write_sign(char *buf, _format_t *fs, int negative) {
+  int pos = 0;
+  if (negative)
+    buf[pos++] = '-';
+  else if (fs->flag_plus)
+    buf[pos++] = '+';
+  else if (fs->flag_space)
+    buf[pos++] = ' ';
+  return pos;
+}
+
+static void _trim_trailing_zeros(char *buf, int hash_flag) {
+  if (hash_flag) return;
+
+  int len = s21_strlen(buf);
+  int dot = -1;
+  int exp_pos = -1;
+
+  for (int i = 0; i < len; i++) {
+    if (buf[i] == '.' && dot == -1) dot = i;
+    if (buf[i] == 'e' || buf[i] == 'E') {
+      exp_pos = i;
+      break;
+    }
+  }
+
+  if (dot == -1) return;
+
+  int end = (exp_pos == -1) ? len - 1 : exp_pos - 1;
+
+  while (end > dot && buf[end] == '0') {
+    end--;
+  }
+
+  if (end == dot) {
+    if (exp_pos == -1) {
+      buf[dot] = '\0';
+    } else {
+      s21_memmove(buf + dot, buf + exp_pos, len - exp_pos + 1);
+    }
+  } else if (exp_pos != -1) {
+    s21_memmove(buf + end + 1, buf + exp_pos, len - exp_pos + 1);
+  } else {
+    buf[end + 1] = '\0';
+  }
+}
+
+static int _format_g(char *dst, _format_t *fs, double value, int negative,
+                     int upper) {
+  if (!fs->precision_specified) fs->precision = 6;
+  if (fs->precision == 0) fs->precision = 1;
+
+  int exp = 0;
+  double norm = value;
+
+  if (norm != 0.0) {
+    while (norm >= 10.0) {
+      norm /= 10.0;
+      exp++;
+    }
+    while (norm < 1.0) {
+      norm *= 10.0;
+      exp--;
+    }
+  }
+
+  int use_exp = (exp < -4 || exp >= fs->precision);
+
+  char num[256] = {0};
+  _format_t tmp_fs = *fs;
+  tmp_fs.flag_plus = 0;
+  tmp_fs.flag_space = 0;
+  tmp_fs.flag_minus = 0;
+  tmp_fs.flag_zero = 0;
+  tmp_fs.width = 0;
+  tmp_fs.precision_specified = 1;
+
+  if (use_exp) {
+    tmp_fs.precision = fs->precision - 1;
+    _float_to_str(num, &tmp_fs, norm);
+
+    if (num[0] == '1' && num[1] == '0' && (num[2] == '.' || num[2] == '\0')) {
+      norm /= 10.0;
+      exp++;
+      _float_to_str(num, &tmp_fs, norm);
+    }
+  } else {
+    int frac_precision = fs->precision - (exp + 1);
+    if (frac_precision < 0) frac_precision = 0;
+    tmp_fs.precision = frac_precision;
+    _float_to_str(num, &tmp_fs, value);
+  }
+
+  char buf[512] = {0};
+  int pos = _write_sign(buf, fs, negative);
+
+  int len = s21_strlen(num);
+  s21_memcpy(buf + pos, num, len);
+  pos += len;
+
+  if (use_exp) {
+    int aexp = exp < 0 ? -exp : exp;
+    buf[pos++] = upper ? 'E' : 'e';
+    buf[pos++] = exp >= 0 ? '+' : '-';
+    buf[pos++] = '0' + (aexp / 10) % 10;
+    buf[pos++] = '0' + (aexp % 10);
+    buf[pos] = '\0';
+  } else {
+    buf[pos] = '\0';
+  }
+
+  _trim_trailing_zeros(buf, fs->flag_hash);
+
+  return _apply_width(dst, fs, buf);
+}
+
+static int _format_integer(char *dst, _format_t *fs, uint64_t value,
+                           int negative, int base, int upper) {
+  char num[256];
+  char buf[256];
+  char prefix[8] = "";
+  char sign[2] = "";
+  int pos = 0;
+
+  _utoa_base(value, base, num, upper);
+
+  int num_len = s21_strlen(num);
 
   if (fs->precision_specified) {
     fs->flag_zero = 0;
-    while (len < fs->precision) {
-      s21_memmove(num + 1, num, len + 1);
+    while (num_len < fs->precision) {
+      s21_memmove(num + 1, num, num_len + 1);
       num[0] = '0';
-      len++;
+      num_len++;
     }
-    if (fs->precision == 0 && value == 0) num[0] = '\0';
+    if (fs->precision == 0 && value == 0) {
+      num[0] = '\0';
+      num_len = 0;
+    }
+  }
+
+  if (negative)
+    sign[0] = '-';
+  else if (fs->flag_plus)
+    sign[0] = '+';
+  else if (fs->flag_space)
+    sign[0] = ' ';
+  else
+    sign[0] = '\0';
+
+  if (fs->flag_hash) {
+    if (base == 8) {
+      if (!(num_len > 0 && num[0] == '0')) {
+        prefix[0] = '0';
+        prefix[1] = '\0';
+      }
+    } else if (base == 16 && value != 0) {
+      prefix[0] = '0';
+      prefix[1] = upper ? 'X' : 'x';
+      prefix[2] = '\0';
+    }
+  }
+
+  int sign_len = sign[0] ? 1 : 0;
+  int prefix_len = s21_strlen(prefix);
+  int total_len = sign_len + prefix_len + num_len;
+
+  if (fs->flag_zero && !fs->flag_minus && !fs->precision_specified &&
+      fs->width > total_len) {
+    int zero_pad = fs->width - total_len;
+
+    if (sign_len) buf[pos++] = sign[0];
+    for (int i = 0; i < prefix_len; i++) buf[pos++] = prefix[i];
+    while (zero_pad-- > 0) buf[pos++] = '0';
+    for (int i = 0; i < num_len; i++) buf[pos++] = num[i];
+    buf[pos] = '\0';
+
+    return _apply_width(dst, fs, buf);
   }
 
   buf[0] = '\0';
 
-  if (negative)
-    s21_strcat(buf, "-");
-  else if (fs->flag_plus)
-    s21_strcat(buf, "+");
-  else if (fs->flag_space)
-    s21_strcat(buf, " ");
-
-  if (fs->flag_hash) {
-    if (base == 8 && num[0] != '0') s21_strcat(buf, "0");
-    if (base == 16 && value != 0) s21_strcat(buf, upper ? "0X" : "0x");
-  }
-
+  if (sign_len) s21_strcat(buf, sign);
+  if (prefix_len) s21_strcat(buf, prefix);
   s21_strcat(buf, num);
 
   return _apply_width(dst, fs, buf);
 }
 
-int _format_string(char *dst, _format_t *fs, char *s) {
+static int _format_string(char *dst, _format_t *fs, char *s) {
   char buf[512];
   int len = s21_strlen(s);
 
@@ -392,6 +656,53 @@ int s21_sprintf(char *str, const char *format, ...) {
           if (neg) val = -val;
 
           written = _format_integer(str, &fs, val, neg, 10, 0);
+          break;
+        }
+
+        case 'f': {
+          long double val;
+
+          if (fs.length == 'L')
+            val = va_arg(args, long double);
+          else
+            val = va_arg(args, double);
+
+          int neg = val < 0;
+          if (neg) val = -val;
+
+          written = _format_float(str, &fs, (double)val, neg);
+          break;
+        }
+
+        case 'e':
+        case 'E': {
+          long double val;
+
+          if (fs.length == 'L')
+            val = va_arg(args, long double);
+          else
+            val = va_arg(args, double);
+
+          int neg = val < 0;
+          if (neg) val = -val;
+
+          written = _format_exp(str, &fs, (double)val, neg, fs.spec == 'E');
+          break;
+        }
+
+        case 'g':
+        case 'G': {
+          long double val;
+
+          if (fs.length == 'L')
+            val = va_arg(args, long double);
+          else
+            val = va_arg(args, double);
+
+          int neg = val < 0;
+          if (neg) val = -val;
+
+          written = _format_g(str, &fs, (double)val, neg, fs.spec == 'G');
           break;
         }
 

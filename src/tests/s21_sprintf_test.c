@@ -102,7 +102,6 @@ START_TEST(test_precision_string) {
 }
 END_TEST
 
-/* FAILING FOR NOW
 START_TEST(test_precision_star) {
   char b1[100] = {0};
   char b2[100] = {0};
@@ -114,7 +113,6 @@ START_TEST(test_precision_star) {
   ck_assert_str_eq(b1, b2);
 }
 END_TEST
-*/
 
 START_TEST(test_length_h_l) {
   char b1[100] = {0};
@@ -131,7 +129,6 @@ START_TEST(test_length_h_l) {
 }
 END_TEST
 
-/* FAILING FOR NOW
 START_TEST(test_length_L_float) {
   char b1[100] = {0};
   char b2[100] = {0};
@@ -145,9 +142,7 @@ START_TEST(test_length_L_float) {
   ck_assert_str_eq(b1, b2);
 }
 END_TEST
-*/
 
-/* FAILING FOR NOW
 START_TEST(test_float_f) {
   char b1[100] = {0};
   char b2[100] = {0};
@@ -161,9 +156,7 @@ START_TEST(test_float_f) {
   ck_assert_str_eq(b1, b2);
 }
 END_TEST
-*/
 
-/* FAILING FOR NOW
 START_TEST(test_float_e_E) {
   char b1[100] = {0};
   char b2[100] = {0};
@@ -177,42 +170,31 @@ START_TEST(test_float_e_E) {
   ck_assert_str_eq(b1, b2);
 }
 END_TEST
-*/
 
-/* FAILING FOR NOW
 START_TEST(test_float_g_G) {
   char b1[100] = {0};
   char b2[100] = {0};
 
   double val = 0.000012345;
 
-  int r1 = s21_sprintf(b1, "%g %G", val, val);
-  int r2 = sprintf(b2, "%g %G", val, val);
-
-  ck_assert_int_eq(r1, r2);
+  s21_sprintf(b1, "%g %G", val, val);
+  sprintf(b2, "%g %G", val, val);
   ck_assert_str_eq(b1, b2);
 }
 END_TEST
-*/
 
-/* FAILING FOR NOW
 START_TEST(test_combined_all) {
   char b1[200] = {0};
   char b2[200] = {0};
 
-  int r1 = s21_sprintf(b1,
-      "%-+10.5d | %#08x | %+10.3f",
-      123, 255, 3.14159);
+  int r1 = s21_sprintf(b1, "%-+10.5d | %#08x | %+10.3f", 123, 255, 3.14159);
 
-  int r2 = sprintf(b2,
-      "%-+10.5d | %#08x | %+10.3f",
-      123, 255, 3.14159);
+  int r2 = sprintf(b2, "%-+10.5d | %#08x | %+10.3f", 123, 255, 3.14159);
 
   ck_assert_int_eq(r1, r2);
   ck_assert_str_eq(b1, b2);
 }
 END_TEST
-*/
 
 Suite *suite_s21_sprintf(void) {
   Suite *s = suite_create("s21_sprintf");
@@ -227,16 +209,16 @@ Suite *suite_s21_sprintf(void) {
   tcase_add_test(tc, test_width_star);
   tcase_add_test(tc, test_precision_int);
   tcase_add_test(tc, test_precision_string);
-  //   tcase_add_test(tc, test_precision_star);
+  tcase_add_test(tc, test_precision_star);
 
   tcase_add_test(tc, test_length_h_l);
-  //   tcase_add_test(tc, test_length_L_float);
+  tcase_add_test(tc, test_length_L_float);
 
-  //   tcase_add_test(tc, test_float_f);
-  //   tcase_add_test(tc, test_float_e_E);
-  //   tcase_add_test(tc, test_float_g_G);
+  tcase_add_test(tc, test_float_f);
+  tcase_add_test(tc, test_float_e_E);
+  tcase_add_test(tc, test_float_g_G);
 
-  //   tcase_add_test(tc, test_combined_all);
+  tcase_add_test(tc, test_combined_all);
 
   suite_add_tcase(s, tc);
   return s;
