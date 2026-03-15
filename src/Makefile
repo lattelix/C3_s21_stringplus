@@ -1,3 +1,6 @@
+#TODO По заданию: Предусмотри Makefile для сборки библиотеки и тестов 
+# (с целями all, clean, test, s21_string.a, gcov_report).
+
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11 -I.
 LDFLAGS = --coverage

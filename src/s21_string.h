@@ -1,7 +1,7 @@
 #ifndef S21_STRING_H
 #define S21_STRING_H
 
-#define S21_NULL ((void *)0)
+#define S21_NULL ((void*)0)
 
 typedef unsigned char byte;
 typedef unsigned long s21_size;
@@ -22,7 +22,7 @@ typedef unsigned char flag;
  *
  * @autor raymarka
  */
-void *s21_memchr(const void *str, int c, s21_size n);
+void* s21_memchr(const void* str, int c, s21_size n);
 
 /*
  * Compare memory areas
@@ -39,7 +39,7 @@ void *s21_memchr(const void *str, int c, s21_size n);
  *
  * @autor raymarka
  */
-int s21_memcmp(const void *str1, const void *str2, s21_size n);
+int s21_memcmp(const void* str1, const void* str2, s21_size n);
 
 /*
  * Copy memory area
@@ -55,7 +55,7 @@ int s21_memcmp(const void *str1, const void *str2, s21_size n);
  *
  * @autor raymarka
  */
-void *s21_memcpy(void *dest, const void *src, s21_size n);
+void* s21_memcpy(void* dest, const void* src, s21_size n);
 
 /*
  * Fill memory with a constant byte
@@ -71,7 +71,7 @@ void *s21_memcpy(void *dest, const void *src, s21_size n);
  *
  * @autor raymarka
  */
-void *s21_memset(void *str, int c, s21_size n);
+void* s21_memset(void* str, int c, s21_size n);
 
 /*
  * Append non-null bytes from a source array to a string, and null-terminate the
@@ -92,7 +92,7 @@ void *s21_memset(void *str, int c, s21_size n);
  *
  * @autor raymarka
  */
-char *s21_strncat(char *dest, const char *src, s21_size n);
+char* s21_strncat(char* dest, const char* src, s21_size n);
 
 /**
  * @brief Appends a copy of the source string to the end of the destination
@@ -104,7 +104,7 @@ char *s21_strncat(char *dest, const char *src, s21_size n);
  * @return - pointer to the resulting destination string.
  * @author orientst
  */
-void s21_strcat(char *dest, const char *src);
+void s21_strcat(char* dest, const char* src);
 
 /*
  * Locate character in string
@@ -120,7 +120,7 @@ void s21_strcat(char *dest, const char *src);
  *
  * @autor raymarka
  */
-char *s21_strchr(const char *str, int c);
+char* s21_strchr(const char* str, int c);
 
 /*
  * Compare two strings
@@ -141,7 +141,7 @@ char *s21_strchr(const char *str, int c);
  *
  * @autor raymarka
  */
-int s21_strncmp(const char *str1, const char *str2, s21_size n);
+int s21_strncmp(const char* str1, const char* str2, s21_size n);
 
 /*
  * Fill a fixed-size buffer with non-null bytes from a string, padding with null
@@ -158,7 +158,7 @@ int s21_strncmp(const char *str1, const char *str2, s21_size n);
  *
  * @autor raymarka
  */
-char *s21_strncpy(char *dest, const char *src, s21_size n);
+char* s21_strncpy(char* dest, const char* src, s21_size n);
 
 /*
  * Get length of a prefix substring
@@ -174,17 +174,26 @@ char *s21_strncpy(char *dest, const char *src, s21_size n);
  *
  * @autor raymarka
  */
-s21_size s21_strcspn(const char *str1, const char *str2);
+s21_size s21_strcspn(const char* str1, const char* str2);
 
-char *strerror(int errnum);
+char* strerror(int errnum);
 
-s21_size s21_strlen(const char *str);
-char *strpbrk(const char *str1, const char *str2);
-char *strrchr(const char *str, int c);
-char *strstr(const char *haystack, const char *needle);
-char *strtok(char *str, const char *delim);
+s21_size s21_strlen(const char* str);
+char* strpbrk(const char* str1, const char* str2);
+char* strrchr(const char* str, int c);
+char* strstr(const char* haystack, const char* needle);
+char* strtok(char* str, const char* delim);
 
-int sscanf(const char *str, const char *format, ...);
+/**
+ * @brief Read formatted input from str
+ *
+ * @param str pointer to the source string to be parsed
+ * @param format format string containing specifiers
+ * @param ... addresses of variables to which the results will be written
+ * @return int - the number of successfully read and assigned fields
+ * @author randalza
+ */
+int s21_sscanf(const char* str, const char* format, ...);
 
 /**
  * @brief Copies a block of memory from one location to another, correctly
@@ -198,7 +207,7 @@ int sscanf(const char *str, const char *format, ...);
  * @param n - number of bytes to copy
  * @author orientst
  */
-void s21_memmove(char *dest, const char *src, s21_size n);
+void s21_memmove(char* dest, const char* src, s21_size n);
 
 /**
  * @brief Creates string according to specified format
@@ -210,7 +219,7 @@ void s21_memmove(char *dest, const char *src, s21_size n);
  * null-terminating)
  * @author orientst
  */
-int s21_sprintf(char *str, const char *format, ...);
+int s21_sprintf(char* str, const char* format, ...);
 
 /*
  * Creates copy of str in upperCase
@@ -221,7 +230,7 @@ int s21_sprintf(char *str, const char *format, ...);
  *
  * @autor raymarka
  */
-void *s21_to_upper(const char *str);
+void* s21_to_upper(const char* str);
 
 /*
  * Creates copy of str in lower case
@@ -232,7 +241,7 @@ void *s21_to_upper(const char *str);
  *
  * @autor raymarka
  */
-void *s21_to_lower(const char *str);
+void* s21_to_lower(const char* str);
 
 /*
  * Inserting str into src at start_index
@@ -246,7 +255,7 @@ void *s21_to_lower(const char *str);
  *
  * @autor raymarka
  */
-void *s21_insert(const char *src, const char *str, s21_size start_index);
+void* s21_insert(const char* src, const char* str, s21_size start_index);
 
 /*
  * Removing prefix and suffix
@@ -258,6 +267,6 @@ void *s21_insert(const char *src, const char *str, s21_size start_index);
  *
  * @autor raymarka
  */
-void *s21_trim(const char *src, const char *trim_chars);
+void* s21_trim(const char* src, const char* trim_chars);
 
 #endif
