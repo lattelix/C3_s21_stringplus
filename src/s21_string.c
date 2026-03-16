@@ -795,7 +795,7 @@ typedef struct {
   va_list args;
 } Parser_state;
 
-static int _is_space(char c) { return (c == ' ') || (c >= '\t' && c <= '\r'); }
+static int _is_space(char c) { return (c >= '\t' && c <= '\r') || c == ' '; }
 
 static int _hex_to_digit(char c) {
   int digit = 16;
@@ -897,9 +897,10 @@ static void _record_float(Parser_state* state, long double* value) {
   if (state->length_mod == 'L') {
     long double* ptr = va_arg(state->args, long double*);
     *ptr = *value;
-  } else if (state->length_mod == 'l') {
-    double* ptr = va_arg(state->args, double*);
-    *ptr = *value;
+    // TODO по заданию 'l' не применяется к float, делаем для double - нужно
+    // добавить тест } else if (state->length_mod == 'l') {
+    //   double* ptr = va_arg(state->args, double*);
+    //   *ptr = *value;
   } else {
     float* ptr = va_arg(state->args, float*);
     *ptr = *value;
@@ -989,9 +990,9 @@ static void _parse_float(Parser_state* state) {
         state->lim_s++;
       }
       if (base == 16)
-        value *= pow(2, exp_sign * exp);
+        value = exp_sign == -1 ? value / pow(2, exp) : value * pow(2, exp);
       else
-        value *= pow(10, exp_sign * exp);
+        value = exp_sign == -1 ? value / pow(10, exp) : value * pow(10, exp);
     }
     if (!state->suppress) {
       value *= sign;
@@ -1101,7 +1102,11 @@ int s21_sscanf(const char* str, const char* format, ...) {
     state.suppress = state.length_mod = state.spec = 0;
     if (*state.f == '%' && *(state.f + 1) == '%') {
       state.f++;
-      if (*state.s != '%') state.stop = 1;
+      if (*state.s != '%') {
+        state.stop = 1;
+        while (_is_space(*state.s)) state.s++;
+        if (*state.s == '\0') state.is_EOF = 1;
+      }
       state.s++;
     } else if (*state.f == '%') {
       state.f++;
