@@ -69,4 +69,4 @@ format:
 check:
 	cppcheck --enable=All *.c *.h ./tests/*.c
 
-rebuild: clean all
+rebuild: clean all $(TEST_EXEC)
