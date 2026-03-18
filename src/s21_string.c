@@ -528,7 +528,6 @@ static int _format_integer(char* dst, _format_t* fs, uint64_t value,
   char buf[256];
   char prefix[8] = "";
   char sign[2] = "";
-  int pos = 0;
 
   _utoa_base(value, base, num, upper);
 
@@ -575,6 +574,7 @@ static int _format_integer(char* dst, _format_t* fs, uint64_t value,
 
   if (fs->flag_zero && !fs->flag_minus && !fs->precision_specified &&
       fs->width > total_len) {
+    int pos = 0;
     int zero_pad = fs->width - total_len;
 
     if (sign_len) buf[pos++] = sign[0];
@@ -725,13 +725,13 @@ int s21_sprintf(char* str, const char* format, ...) {
         }
 
         case 'c': {
-          char tmp[2] = {(char)va_arg(args, int), '\0'};
+          const char tmp[2] = {(char)va_arg(args, int), '\0'};
           written = _apply_width(str, &fs, tmp);
           break;
         }
 
         case 's': {
-          char* s = va_arg(args, char*);
+          const char* s = va_arg(args, char*);
           if (!s) s = "(null)";
           written = _format_string(str, &fs, s);
           break;
@@ -744,13 +744,15 @@ int s21_sprintf(char* str, const char* format, ...) {
         }
 
         case '%': {
-          *str++ = '%';
-          continue;
+          *str = '%';
+          written = 1;
+          break;
         }
 
         default:
-          *str++ = fs.spec;
-          continue;
+          *str = fs.spec;
+          written = 1;
+          break;
       }
 
       str += written;

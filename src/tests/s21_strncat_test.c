@@ -7,7 +7,7 @@
 
 START_TEST(test_strncat_normal) {
   char dest[20] = "Hello ";
-  char src[] = "world!";
+  const char src[] = "world!";
   char *result = s21_strncat(dest, src, 3);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "Hello wor");
@@ -16,7 +16,7 @@ END_TEST
 
 START_TEST(test_strncat_full) {
   char dest[20] = "Hello ";
-  char src[] = "world!";
+  const char src[] = "world!";
   char *result = s21_strncat(dest, src, 10);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "Hello world!");
@@ -25,7 +25,7 @@ END_TEST
 
 START_TEST(test_strncat_zero_n) {
   char dest[20] = "Hello";
-  char src[] = " world!";
+  const char src[] = " world!";
   char *result = s21_strncat(dest, src, 0);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "Hello");
@@ -34,7 +34,7 @@ END_TEST
 
 START_TEST(test_strncat_empty_dest) {
   char dest[20] = "";
-  char src[] = "Hello";
+  const char src[] = "Hello";
   char *result = s21_strncat(dest, src, 5);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "Hello");
@@ -43,7 +43,7 @@ END_TEST
 
 START_TEST(test_strncat_empty_src) {
   char dest[20] = "Hello";
-  char src[] = "";
+  const char src[] = "";
   char *result = s21_strncat(dest, src, 10);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "Hello");
@@ -52,7 +52,7 @@ END_TEST
 
 START_TEST(test_strncat_partial) {
   char dest[20] = "abc";
-  char src[] = "defghijk";
+  const char src[] = "defghijk";
   char *result = s21_strncat(dest, src, 3);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "abcdef");
@@ -61,7 +61,7 @@ END_TEST
 
 START_TEST(test_strncat_n_large) {
   char dest[30] = "start";
-  char src[] = "end";
+  const char src[] = "end";
   char *result = s21_strncat(dest, src, 100);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "startend");
@@ -70,7 +70,7 @@ END_TEST
 
 START_TEST(test_strncat_ensure_null) {
   char dest[10] = "abc";
-  char src[] = "def";
+  const char src[] = "def";
   s21_strncat(dest, src, 2);
   ck_assert_str_eq(dest, "abcde");
   ck_assert_int_eq(dest[5], '\0');
@@ -79,7 +79,7 @@ END_TEST
 
 START_TEST(test_strncat_n_minus_one) {
   char dest[20] = "prefix_";
-  char src[] = "suffix";
+  const char src[] = "suffix";
   s21_strncat(dest, src, 3);
   ck_assert_str_eq(dest, "prefix_suf");
 }
@@ -87,7 +87,7 @@ END_TEST
 
 START_TEST(test_strncat_exact_fit) {
   char dest[7] = "abc";
-  char src[] = "def";
+  const char src[] = "def";
   s21_strncat(dest, src, 3);
   ck_assert_str_eq(dest, "abcdef");
 }
@@ -95,7 +95,7 @@ END_TEST
 
 START_TEST(test_strncat_zero_n_empty_dest) {
   char dest[10] = "";
-  char src[] = "xyz";
+  const char src[] = "xyz";
   s21_strncat(dest, src, 0);
   ck_assert_str_eq(dest, "");
 }
@@ -103,7 +103,7 @@ END_TEST
 
 START_TEST(test_strncat_src_len_eq_n) {
   char dest[20] = "Hello ";
-  char src[] = "world";
+  const char src[] = "world";
   s21_strncat(dest, src, 5);
   ck_assert_str_eq(dest, "Hello world");
 }
@@ -111,7 +111,7 @@ END_TEST
 
 START_TEST(test_strncat_dst_ptr_not_changed) {
   char dest[20] = "Hello ";
-  char src[] = "world";
+  const char src[] = "world";
   char *ptr = s21_strncat(dest, src, 5);
   ck_assert_ptr_eq(dest, ptr);
 }

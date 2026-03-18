@@ -73,7 +73,7 @@ START_TEST(test_strncpy_partial_does_not_affect_beyond_n) {
   char dest[10] = "abcdefghi";
   const char *src = "12345";
   s21_size n = 3;
-  char expected[10] = "123defghi";
+  const char expected[10] = "123defghi";
   char *result = s21_strncpy(dest, src, n);
   ck_assert_ptr_eq(result, dest);
   ck_assert_int_eq(memcmp(dest, expected, sizeof(dest)), 0);
@@ -93,7 +93,7 @@ START_TEST(test_strncpy_large) {
 END_TEST
 
 START_TEST(test_strncpy_embedded_null) {
-  char src[] = "abc\0def";
+  const char src[] = "abc\0def";
   char dest[10] = "xxxxxxxxx";
   s21_size n = 7;
   char std_dest[10] = "xxxxxxxxx";
@@ -105,7 +105,7 @@ START_TEST(test_strncpy_embedded_null) {
 END_TEST
 
 START_TEST(test_strncpy_embedded_null_short_src) {
-  char src[] = "ab\0c";
+  const char src[] = "ab\0c";
   char dest[10] = "xxxxxxxxx";
   s21_size n = 5;
   char std_dest[10] = "xxxxxxxxx";

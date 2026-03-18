@@ -6,8 +6,8 @@
 #include "../s21_string.h"
 
 START_TEST(test_strncmp_equal_short_n) {
-  char str1[] = "Hello";
-  char str2[] = "Hello";
+  const char str1[] = "Hello";
+  const char str2[] = "Hello";
   int n = 3;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -16,8 +16,8 @@ START_TEST(test_strncmp_equal_short_n) {
 END_TEST
 
 START_TEST(test_strncmp_equal_exact) {
-  char str1[] = "Hello";
-  char str2[] = "Hello";
+  const char str1[] = "Hello";
+  const char str2[] = "Hello";
   int n = 5;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -26,8 +26,8 @@ START_TEST(test_strncmp_equal_exact) {
 END_TEST
 
 START_TEST(test_strncmp_diff_first_less) {
-  char str1[] = "Axxx";
-  char str2[] = "Bxxx";
+  const char str1[] = "Axxx";
+  const char str2[] = "Bxxx";
   int n = 4;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -36,8 +36,8 @@ START_TEST(test_strncmp_diff_first_less) {
 END_TEST
 
 START_TEST(test_strncmp_diff_first_greater) {
-  char str1[] = "Bxxx";
-  char str2[] = "Axxx";
+  const char str1[] = "Bxxx";
+  const char str2[] = "Axxx";
   int n = 4;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -46,8 +46,8 @@ START_TEST(test_strncmp_diff_first_greater) {
 END_TEST
 
 START_TEST(test_strncmp_diff_middle) {
-  char str1[] = "abXd";
-  char str2[] = "abYd";
+  const char str1[] = "abXd";
+  const char str2[] = "abYd";
   int n = 4;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -56,8 +56,8 @@ START_TEST(test_strncmp_diff_middle) {
 END_TEST
 
 START_TEST(test_strncmp_diff_end) {
-  char str1[] = "abcX";
-  char str2[] = "abcY";
+  const char str1[] = "abcX";
+  const char str2[] = "abcY";
   int n = 4;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -66,8 +66,8 @@ START_TEST(test_strncmp_diff_end) {
 END_TEST
 
 START_TEST(test_strncmp_prefix) {
-  char str1[] = "abc";
-  char str2[] = "abcdef";
+  const char str1[] = "abc";
+  const char str2[] = "abcdef";
   int n = 3;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -76,8 +76,8 @@ START_TEST(test_strncmp_prefix) {
 END_TEST
 
 START_TEST(test_strncmp_zero_len) {
-  char str1[] = "abc";
-  char str2[] = "def";
+  const char str1[] = "abc";
+  const char str2[] = "def";
   int n = 0;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -86,8 +86,8 @@ START_TEST(test_strncmp_zero_len) {
 END_TEST
 
 START_TEST(test_strncmp_empty_vs_nonempty) {
-  char str1[] = "";
-  char str2[] = "abc";
+  const char str1[] = "";
+  const char str2[] = "abc";
   int n = 3;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -116,8 +116,8 @@ END_TEST
 // END_TEST
 
 START_TEST(test_strncmp_until_null) {
-  char str1[] = "abc\0def";
-  char str2[] = "abc\0ghi";
+  const char str1[] = "abc\0def";
+  const char str2[] = "abc\0ghi";
   int n = 7;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -126,18 +126,18 @@ START_TEST(test_strncmp_until_null) {
 END_TEST
 
 START_TEST(test_strncmp_unsigned_char) {
-  unsigned char s1[] = {0xFE, 'b', 0};
-  unsigned char s2[] = {0xFF, 'b', 0};
+  const unsigned char s1[] = {0xFE, 'b', 0};
+  const unsigned char s2[] = {0xFF, 'b', 0};
   int n = 2;
-  int expected = strncmp((char *)s1, (char *)s2, n);
-  int result = s21_strncmp((char *)s1, (char *)s2, n);
+  int expected = strncmp((const char *)s1, (const char *)s2, n);
+  int result = s21_strncmp((const char *)s1, (const char *)s2, n);
   ck_assert_int_eq(result, expected);
 }
 END_TEST
 
 START_TEST(test_strncmp_negative) {
-  char s1[] = {-50, 0};
-  char s2[] = {-40, 0};
+  const char s1[] = {-50, 0};
+  const char s2[] = {-40, 0};
   int n = 1;
   int expected = strncmp(s1, s2, n);
   int result = s21_strncmp(s1, s2, n);
@@ -146,8 +146,8 @@ START_TEST(test_strncmp_negative) {
 END_TEST
 
 START_TEST(test_strncmp_one_byte_equal) {
-  char str1[] = "a";
-  char str2[] = "a";
+  const char str1[] = "a";
+  const char str2[] = "a";
   int n = 1;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -156,8 +156,8 @@ START_TEST(test_strncmp_one_byte_equal) {
 END_TEST
 
 START_TEST(test_strncmp_one_byte_diff) {
-  char str1[] = "a";
-  char str2[] = "b";
+  const char str1[] = "a";
+  const char str2[] = "b";
   int n = 1;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -166,8 +166,8 @@ START_TEST(test_strncmp_one_byte_diff) {
 END_TEST
 
 START_TEST(test_strncmp_digits) {
-  char str1[] = "123";
-  char str2[] = "124";
+  const char str1[] = "123";
+  const char str2[] = "124";
   int n = 3;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -176,8 +176,8 @@ START_TEST(test_strncmp_digits) {
 END_TEST
 
 START_TEST(test_strncmp_prefix_longer_n) {
-  char str1[] = "abc";
-  char str2[] = "ab";
+  const char str1[] = "abc";
+  const char str2[] = "ab";
   int n = 3;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
@@ -186,8 +186,8 @@ START_TEST(test_strncmp_prefix_longer_n) {
 END_TEST
 
 START_TEST(test_strncmp_shorter_prefix) {
-  char str1[] = "ab";
-  char str2[] = "abc";
+  const char str1[] = "ab";
+  const char str2[] = "abc";
   int n = 3;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);

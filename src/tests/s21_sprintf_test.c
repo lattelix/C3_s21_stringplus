@@ -78,6 +78,18 @@ START_TEST(test_width_star) {
 }
 END_TEST
 
+START_TEST(test_width_star_negative) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  int r1 = s21_sprintf(b1, "%*d", -8, 123);
+  int r2 = sprintf(b2, "%*d", -8, 123);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
 START_TEST(test_precision_int) {
   char b1[100] = {0};
   char b2[100] = {0};
@@ -183,6 +195,70 @@ START_TEST(test_float_g_G) {
 }
 END_TEST
 
+START_TEST(test_float_g_exponents) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  double small = 0.0000012345;
+  double large = 1234567.0;
+
+  int r1 = s21_sprintf(b1, "%.4g %.4G", small, large);
+  int r2 = sprintf(b2, "%.4g %.4G", small, large);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_float_g_force_plus_sign) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  double normal = 12.34;
+  double exp_form = 0.0000012345;
+
+  int r1 = s21_sprintf(b1, "%+g %+G", normal, exp_form);
+  int r2 = sprintf(b2, "%+g %+G", normal, exp_form);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_unsigned_pointer_char_percent_and_n) {
+  char b1[200] = {0};
+  char b2[200] = {0};
+  int n1 = -1;
+  int n2 = -1;
+
+  unsigned long ul = 123456789UL;
+  unsigned int ui = 42U;
+  void* ptr = (void*)b1;
+
+  int r1 = s21_sprintf(b1, "%lu %u %p %c %% %nEND", ul, ui, ptr, 'A', &n1);
+  int r2 = sprintf(b2, "%lu %u %p %c %% %nEND", ul, ui, ptr, 'A', &n2);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_int_eq(n1, n2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_length_L_exp_and_g) {
+  char b1[200] = {0};
+  char b2[200] = {0};
+
+  long double small = 0.00000123456789L;
+  long double large = 1234567.89L;
+
+  int r1 = s21_sprintf(b1, "%Le %Lg", small, large);
+  int r2 = sprintf(b2, "%Le %Lg", small, large);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
 START_TEST(test_combined_all) {
   char b1[200] = {0};
   char b2[200] = {0};
@@ -207,6 +283,7 @@ Suite* suite_s21_sprintf(void) {
   tcase_add_test(tc, test_flag_hash);
 
   tcase_add_test(tc, test_width_star);
+  tcase_add_test(tc, test_width_star_negative);
   tcase_add_test(tc, test_precision_int);
   tcase_add_test(tc, test_precision_string);
   tcase_add_test(tc, test_precision_star);
@@ -217,6 +294,10 @@ Suite* suite_s21_sprintf(void) {
   tcase_add_test(tc, test_float_f);
   tcase_add_test(tc, test_float_e_E);
   tcase_add_test(tc, test_float_g_G);
+  tcase_add_test(tc, test_float_g_exponents);
+  tcase_add_test(tc, test_float_g_force_plus_sign);
+  tcase_add_test(tc, test_unsigned_pointer_char_percent_and_n);
+  tcase_add_test(tc, test_length_L_exp_and_g);
 
   tcase_add_test(tc, test_combined_all);
 

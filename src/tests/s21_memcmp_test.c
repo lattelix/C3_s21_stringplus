@@ -7,8 +7,8 @@
 static int sign(int x) { return (x > 0) - (x < 0); }
 
 START_TEST(test_memcmp_equal) {
-  char str1[] = "Hello";
-  char str2[] = "Hello";
+  const char str1[] = "Hello";
+  const char str2[] = "Hello";
   s21_size n = strlen(str1) + 1;
   int result = s21_memcmp(str1, str2, n);
   ck_assert_int_eq(result, 0);
@@ -16,8 +16,8 @@ START_TEST(test_memcmp_equal) {
 END_TEST
 
 START_TEST(test_memcmp_diff_first) {
-  char str1[] = "axxx";
-  char str2[] = "bxxx";
+  const char str1[] = "axxx";
+  const char str2[] = "bxxx";
   s21_size n = 4;
   int result = s21_memcmp(str1, str2, n);
   ck_assert_int_lt(result, 0);
@@ -25,8 +25,8 @@ START_TEST(test_memcmp_diff_first) {
 END_TEST
 
 START_TEST(test_memcmp_diff_middle) {
-  char str1[] = "abXd";
-  char str2[] = "abYd";
+  const char str1[] = "abXd";
+  const char str2[] = "abYd";
   s21_size n = 4;
   int result = s21_memcmp(str1, str2, n);
   ck_assert_int_lt(result, 0);
@@ -34,8 +34,8 @@ START_TEST(test_memcmp_diff_middle) {
 END_TEST
 
 START_TEST(test_memcmp_diff_end) {
-  char str1[] = "abcZ";
-  char str2[] = "abca";
+  const char str1[] = "abcZ";
+  const char str2[] = "abca";
   s21_size n = 4;
   int result = s21_memcmp(str1, str2, n);
   ck_assert_int_lt(result, 0);
@@ -43,8 +43,8 @@ START_TEST(test_memcmp_diff_end) {
 END_TEST
 
 START_TEST(test_memcmp_prefix) {
-  char str1[] = "abc";
-  char str2[] = "abcdef";
+  const char str1[] = "abc";
+  const char str2[] = "abcdef";
   s21_size n = 3;
   int result = s21_memcmp(str1, str2, n);
   ck_assert_int_eq(result, 0);
@@ -52,8 +52,8 @@ START_TEST(test_memcmp_prefix) {
 END_TEST
 
 START_TEST(test_memcmp_zero_len) {
-  char str1[] = "abc";
-  char str2[] = "def";
+  const char str1[] = "abc";
+  const char str2[] = "def";
   s21_size n = 0;
   int result = s21_memcmp(str1, str2, n);
   ck_assert_int_eq(result, 0);
@@ -61,8 +61,8 @@ START_TEST(test_memcmp_zero_len) {
 END_TEST
 
 START_TEST(test_memcmp_unsigned_char) {
-  unsigned char buf1[] = {0xFE, 0x01};
-  unsigned char buf2[] = {0xFF, 0x01};
+  const unsigned char buf1[] = {0xFE, 0x01};
+  const unsigned char buf2[] = {0xFF, 0x01};
   s21_size n = 2;
   int result = s21_memcmp(buf1, buf2, n);
   ck_assert_int_lt(result, 0);
@@ -70,8 +70,8 @@ START_TEST(test_memcmp_unsigned_char) {
 END_TEST
 
 START_TEST(test_memcmp_first_greater) {
-  unsigned char buf1[] = {0xFF, 0x00};
-  unsigned char buf2[] = {0xFE, 0x00};
+  const unsigned char buf1[] = {0xFF, 0x00};
+  const unsigned char buf2[] = {0xFE, 0x00};
   s21_size n = 2;
   int result = s21_memcmp(buf1, buf2, n);
   ck_assert_int_gt(result, 0);
@@ -79,8 +79,8 @@ START_TEST(test_memcmp_first_greater) {
 END_TEST
 
 START_TEST(test_memcmp_signed_char) {
-  signed char str1[] = {-1, 0};
-  unsigned char str2[] = {0xFF, 0};
+  const signed char str1[] = {-1, 0};
+  const unsigned char str2[] = {0xFF, 0};
   s21_size n = 2;
   int result = s21_memcmp(str1, str2, n);
   ck_assert_int_eq(result, 0);
@@ -95,15 +95,15 @@ END_TEST
 // Возможно иногда при оптимизации ставится вариант возвращающий только +-1 а не
 // разность. Просто интересная штука на подумать
 START_TEST(test_memcmp_vs_std) {
-  char str1[] = "Hello, world!";
-  char str2[] = "Hello, world!";
+  const char str1[] = "Hello, world!";
+  const char str2[] = "Hello, world!";
   s21_size n = strlen(str1) + 1;
   int std_result = memcmp(str1, str2, n);
   int my_result = s21_memcmp(str1, str2, n);
   ck_assert_int_eq(sign(my_result), sign(std_result));
 
-  char str3[] = "Hello, world!";
-  char str4[] = "Hello, rowld!";
+  const char str3[] = "Hello, world!";
+  const char str4[] = "Hello, rowld!";
   std_result = memcmp(str3, str4, n);
   my_result = s21_memcmp(str3, str4, n);
   ck_assert_int_eq(sign(my_result), sign(std_result));

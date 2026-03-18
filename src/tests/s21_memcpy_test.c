@@ -5,7 +5,7 @@
 #include "../s21_string.h"
 
 START_TEST(test_memcpy_zero_len) {
-  char src[] = "Hello";
+  const char src[] = "Hello";
   char dst[10] = {0};
   char *result = s21_memcpy(dst, src, 0);
   ck_assert_ptr_eq(result, dst);
@@ -79,7 +79,7 @@ START_TEST(test_memcpy_unsigned_char) {
 END_TEST
 
 START_TEST(test_memcpy_one_byte) {
-  char src[] = "A";
+  const char src[] = "A";
   char dst[2] = {0};
   s21_size n = 1;
   char *result = s21_memcpy(dst, src, n);

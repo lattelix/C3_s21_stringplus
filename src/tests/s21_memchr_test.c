@@ -45,7 +45,7 @@ START_TEST(test_memchr_found_end) {
 END_TEST
 
 START_TEST(test_memchr_not_found) {
-  char str[] = "Hello";
+  const char str[] = "Hello";
   int c = 'x';
   s21_size n = strlen(str);
   void *result = s21_memchr(str, c, n);
@@ -54,7 +54,7 @@ START_TEST(test_memchr_not_found) {
 END_TEST
 
 START_TEST(test_memchr_zero_length) {
-  char str[] = "Hello";
+  const char str[] = "Hello";
   int c = 'H';
   s21_size n = 0;
   void *result = s21_memchr(str, c, n);

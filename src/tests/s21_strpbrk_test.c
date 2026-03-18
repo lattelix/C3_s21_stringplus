@@ -4,8 +4,8 @@
 #include "../s21_string.h"
 
 START_TEST(test_strpbrk_found_first) {
-  char str[] = "abcde";
-  char accept[] = "a";
+  const char str[] = "abcde";
+  const char accept[] = "a";
   void* expected = strpbrk(str, accept);
   void* result = s21_strpbrk(str, accept);
   ck_assert_ptr_eq(result, expected);
@@ -13,8 +13,8 @@ START_TEST(test_strpbrk_found_first) {
 END_TEST
 
 START_TEST(test_strpbrk_found_middle) {
-  char str[] = "abcde";
-  char accept[] = "xby";
+  const char str[] = "abcde";
+  const char accept[] = "xby";
   void* expected = strpbrk(str, accept);
   void* result = s21_strpbrk(str, accept);
   ck_assert_ptr_eq(result, expected);
@@ -22,8 +22,8 @@ START_TEST(test_strpbrk_found_middle) {
 END_TEST
 
 START_TEST(test_strpbrk_found_last) {
-  char str[] = "abcde";
-  char accept[] = "zde";
+  const char str[] = "abcde";
+  const char accept[] = "zde";
   void* expected = strpbrk(str, accept);
   void* result = s21_strpbrk(str, accept);
   ck_assert_ptr_eq(result, expected);
@@ -31,8 +31,8 @@ START_TEST(test_strpbrk_found_last) {
 END_TEST
 
 START_TEST(test_strpbrk_not_found) {
-  char str[] = "abcde";
-  char accept[] = "xyz";
+  const char str[] = "abcde";
+  const char accept[] = "xyz";
   void* expected = strpbrk(str, accept);
   void* result = s21_strpbrk(str, accept);
   ck_assert_ptr_eq(result, expected);
@@ -40,8 +40,8 @@ START_TEST(test_strpbrk_not_found) {
 END_TEST
 
 START_TEST(test_strpbrk_empty_accept) {
-  char str[] = "abcde";
-  char accept[] = "";
+  const char str[] = "abcde";
+  const char accept[] = "";
   void* expected = strpbrk(str, accept);
   void* result = s21_strpbrk(str, accept);
   ck_assert_ptr_eq(result, expected);
@@ -49,8 +49,8 @@ START_TEST(test_strpbrk_empty_accept) {
 END_TEST
 
 START_TEST(test_strpbrk_empty_str1) {
-  char str[] = "";
-  char accept[] = "abc";
+  const char str[] = "";
+  const char accept[] = "abc";
   void* expected = strpbrk(str, accept);
   void* result = s21_strpbrk(str, accept);
   ck_assert_ptr_eq(result, expected);
@@ -58,8 +58,8 @@ START_TEST(test_strpbrk_empty_str1) {
 END_TEST
 
 START_TEST(test_strpbrk_repeated) {
-  char str[] = "abacad";
-  char accept[] = "dca";
+  const char str[] = "abacad";
+  const char accept[] = "dca";
   void* expected = strpbrk(str, accept);
   void* result = s21_strpbrk(str, accept);
   ck_assert_ptr_eq(result, expected);
