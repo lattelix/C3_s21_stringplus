@@ -1,6 +1,12 @@
 #ifndef S21_STRING_H
 #define S21_STRING_H
 
+#if defined(__APPLE__)
+#define S21_OS_APPLE 1
+#elif defined(__linux__)
+#define S21_OS_LINUX 1
+#endif
+
 #define S21_NULL ((void*)0)
 
 typedef unsigned char byte;
@@ -179,6 +185,8 @@ s21_size s21_strcspn(const char* str1, const char* str2);
 char* strerror(int errnum);
 
 s21_size s21_strlen(const char* str);
+char* s21_strpbrk(const char* str1, const char* str2);
+char* s21_strerror(int errnum);
 char* strpbrk(const char* str1, const char* str2);
 char* strrchr(const char* str, int c);
 char* strstr(const char* haystack, const char* needle);
