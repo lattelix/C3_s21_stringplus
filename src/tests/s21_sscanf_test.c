@@ -1,4 +1,5 @@
 #include <check.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -159,21 +160,21 @@ START_TEST(test_sscanf_string) {
   char base_str[10] = {0}, s21_str[10] = {0};
   int base_res, s21_res;
 
-  base_res = sscanf("hello world", "%s", base_str);
-  s21_res = s21_sscanf("hello world", "%s", s21_str);
+  base_res = sscanf("hello world", "%9s", base_str);
+  s21_res = s21_sscanf("hello world", "%9s", s21_str);
   ck_assert_int_eq(base_res, s21_res);
   ck_assert_str_eq(base_str, s21_str);
 
   base_str[0] = s21_str[0] = 0;
-  base_res = sscanf("  test  ", "%s", base_str);
-  s21_res = s21_sscanf("  test  ", "%s", s21_str);
+  base_res = sscanf("  test  ", "%9s", base_str);
+  s21_res = s21_sscanf("  test  ", "%9s", s21_str);
   ck_assert_int_eq(base_res, s21_res);
   ck_assert_str_eq(base_str, s21_str);
 }
 END_TEST
 
 START_TEST(test_sscanf_pointer) {
-  void *base_ptr = (void*)100, *s21_ptr = (void*)100;
+  void *base_ptr = (void *)(uintptr_t)100, *s21_ptr = (void *)(uintptr_t)100;
   int base_res, s21_res;
 
   base_res = sscanf("0x7fff1234", "%p", &base_ptr);
@@ -181,7 +182,7 @@ START_TEST(test_sscanf_pointer) {
   ck_assert_int_eq(base_res, s21_res);
   ck_assert_ptr_eq(base_ptr, s21_ptr);
 
-  base_ptr = s21_ptr = (void*)100;
+  base_ptr = s21_ptr = (void *)(uintptr_t)100;
   base_res = sscanf("7fff1234", "%p", &base_ptr);
   s21_res = s21_sscanf("7fff1234", "%p", &s21_ptr);
   ck_assert_int_eq(base_res, s21_res);
@@ -280,8 +281,8 @@ START_TEST(test_sscanf_error_cases) {
   ck_assert_int_eq(base_res, s21_res);
   ck_assert_int_eq(base_char, s21_char);
 
-  base_res = sscanf(" \t\n\v\f\r", "%s", base_str);
-  s21_res = s21_sscanf("", "%s", s21_str);
+  base_res = sscanf(" \t\n\v\f\r", "%9s", base_str);
+  s21_res = s21_sscanf("", "%9s", s21_str);
   ck_assert_int_eq(base_res, s21_res);
   ck_assert_str_eq(base_str, s21_str);
 
@@ -342,8 +343,8 @@ START_TEST(test_sscanf_int_and_string) {
   char s21_s[10] = "init";
   int base_res, s21_res;
 
-  base_res = sscanf("42 hello", "%d %s", &base_i, base_s);
-  s21_res = s21_sscanf("42 hello", "%d %s", &s21_i, s21_s);
+  base_res = sscanf("42 hello", "%d %9s", &base_i, base_s);
+  s21_res = s21_sscanf("42 hello", "%d %9s", &s21_i, s21_s);
   ck_assert_int_eq(base_res, s21_res);
   ck_assert_int_eq(base_i, s21_i);
   ck_assert_str_eq(base_s, s21_s);
@@ -585,11 +586,11 @@ START_TEST(test_sscanf_all_types) {
   int base_res, s21_res;
 
   base_res = sscanf("%42 0xFF 0777 3.14 a hello 0x7fff 123",
-                    "%% %d %u %x %f %c %s %p %n", &base_i, &base_u, &base_x,
+                    "%% %d %u %x %f %c %9s %p %n", &base_i, &base_u, &base_x,
                     &base_f, &base_c, base_s, &base_p, &base_n);
 
   s21_res = s21_sscanf("%42 0xFF 0777 3.14 a hello 0x7fff 123",
-                       "%% %d %u %x %f %c %s %p %n", &s21_i, &s21_u, &s21_x,
+                       "%% %d %u %x %f %c %9s %p %n", &s21_i, &s21_u, &s21_x,
                        &s21_f, &s21_c, s21_s, &s21_p, &s21_n);
 
   ck_assert_int_eq(base_res, s21_res);

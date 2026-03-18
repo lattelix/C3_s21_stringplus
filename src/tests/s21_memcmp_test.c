@@ -4,7 +4,7 @@
 
 #include "../s21_string.h"
 
-int sign(int x) { return (x > 0) - (x < 0); }
+static int sign(int x) { return (x > 0) - (x < 0); }
 
 START_TEST(test_memcmp_equal) {
   char str1[] = "Hello";

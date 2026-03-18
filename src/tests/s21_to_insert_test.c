@@ -113,6 +113,8 @@ END_TEST
 START_TEST(test_insert_long) {
   char *src = malloc(1000);
   char *str = malloc(1000);
+  ck_assert_ptr_nonnull(src);
+  ck_assert_ptr_nonnull(str);
   for (int i = 0; i < 999; i++) {
     src[i] = 'a';
     str[i] = 'b';

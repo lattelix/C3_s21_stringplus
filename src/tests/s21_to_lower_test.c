@@ -79,6 +79,8 @@ END_TEST
 START_TEST(test_to_lower_long) {
   char *src = malloc(1001);
   char *expected = malloc(1001);
+  ck_assert_ptr_nonnull(src);
+  ck_assert_ptr_nonnull(expected);
   for (int i = 0; i < 1000; i++) {
     src[i] = 'A' + (i % 26);
     expected[i] = 'a' + (i % 26);

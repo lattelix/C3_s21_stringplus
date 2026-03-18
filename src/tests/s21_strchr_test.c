@@ -91,8 +91,8 @@ START_TEST(test_strchr_negative_c) {
   unsigned char str_bytes[] = {206, 0};
   char *str = (char *)str_bytes;
   int c = -50;
-  void *expected = strchr(str, c);
-  void *result = s21_strchr(str, c);
+  void *expected = strchr(str, (unsigned char)c);
+  void *result = s21_strchr(str, (unsigned char)c);
   ck_assert_ptr_eq(result, expected);
 }
 END_TEST

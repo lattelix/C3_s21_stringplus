@@ -163,6 +163,8 @@ END_TEST
 START_TEST(test_trim_long) {
   char *src = malloc(1001);
   char *expected = malloc(1001);
+  ck_assert_ptr_nonnull(src);
+  ck_assert_ptr_nonnull(expected);
   for (int i = 0; i < 1000; i++) {
     if (i < 100)
       src[i] = ' ';
