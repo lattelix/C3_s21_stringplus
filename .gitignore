@@ -60,3 +60,5 @@ coverage
 .clang-format
 .DS_Store
 .vscode
+src/report/*
+src/coverage.info

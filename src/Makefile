@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c11 -I.
+CFLAGS = -Wall -Wextra -Werror -std=c11 -I.
 CHECK_CFLAGS = $(shell pkg-config --cflags check)
 LIBS = $(shell pkg-config --libs check)
 COVERAGE_FLAGS = --coverage
@@ -20,9 +20,9 @@ LIB_A = $(TARGET_DIR)/s21_string.a
 
 TEST_EXEC = $(TARGET_DIR)/s21_string_test
 
-.PHONY: all clean start format rebuild report gcov_report
+.PHONY: all clean start test format rebuild report gcov_report
 
-all: $(TEST_EXEC)
+all: s21_string.a $(TEST_EXEC)
 
 $(TARGET_DIR):
 	mkdir -p $@
@@ -36,6 +36,9 @@ $(LIB_OBJ): s21_string.c | $(TARGET_DIR)
 $(LIB_A): $(LIB_OBJ)
 	ar rcs $@ $^
 
+s21_string.a: $(LIB_A)
+	cp $(LIB_A) $@
+
 $(TESTS_DIR)/%.o: $(TESTS_DIR)/%.c | $(TARGET_DIR)
 	$(CC) $(CFLAGS) $(CHECK_CFLAGS) $(COVERAGE_FLAGS) -c $(abspath $<) -o $@
 
@@ -46,8 +49,10 @@ $(TEST_EXEC): $(TARGET_DIR)/s21_string_tests.o $(TEST_OBJECTS) $(LIB_A)
 	$(CC) $(CFLAGS) $(LDFLAGS) $^ $(LIBS) -o $@
 	chmod +x $@
 
-start: $(TEST_EXEC)
+test: $(TEST_EXEC)
 	CK_FORK=no ./$(TEST_EXEC)
+
+start: test
 
 gcov_report: clean $(TEST_EXEC)
 	CK_FORK=no ./$(TEST_EXEC)
@@ -60,7 +65,7 @@ gcov_report: clean $(TEST_EXEC)
 report: gcov_report
 
 clean:
-	rm -f $(TESTS_DIR)/*.o $(TARGET_DIR)/* $(TESTS_DIR)/*.gc* $(TARGET_DIR)/*.gc* *.gcda *.gcno *.info *.html *.css $(TEST_EXEC)
+	rm -f $(TESTS_DIR)/*.o $(TARGET_DIR)/* $(TESTS_DIR)/*.gc* $(TARGET_DIR)/*.gc* *.gcda *.gcno *.info *.html *.css $(TEST_EXEC) s21_string.a
 	rm -rf $(COVERAGE_DIR)/* $(REPORT_DIR)
 
 format:

@@ -33,9 +33,10 @@ void* s21_memset(void* str, int c, s21_size n) {
 }
 
 char* s21_strncat(char* dest, const char* src, s21_size n) {
-  char* inner = dest + s21_strlen(dest);
-  for (s21_size i = 0; i < n && *(src + i); i++) *(inner++) = *(src + i);
-  *(++inner) = '\0';
+  s21_size dest_len = s21_strlen(dest);
+  s21_size i = 0;
+  for (; i < n && src[i] != '\0'; i++) dest[dest_len + i] = src[i];
+  dest[dest_len + i] = '\0';
   return dest;
 }
 
@@ -46,7 +47,7 @@ void s21_strcat(char* dest, const char* src) {
 
 int s21_strncmp(const char* str1, const char* str2, s21_size n) {
   int result = 0;
-  for (s21_size i = 0; i < n && (str1[i] || str2[i]) && !result;
+  for (s21_size i = 0; i < n && !result && (str1[i] || str2[i]);
        i++) {  //(str1[i] || str2[i]) для случая где оба в одно время \0
     result = (byte)str1[i] - (byte)str2[i];
   }
@@ -124,7 +125,7 @@ void* s21_insert(const char* src, const char* str, s21_size start_index) {
   if (src && str && start_index < s21_strlen(src) + 1) {
     s21_size insertion_length = s21_strlen(str);
     s21_size total_size = s21_strlen(src) + insertion_length;
-    result = calloc(total_size, sizeof(byte));
+    result = calloc(total_size + 1, sizeof(byte));
     for (s21_size i = 0; i < total_size; i++) {
       if (i >= start_index && i < start_index + insertion_length)
         result[i] = str[i - start_index];
@@ -1044,7 +1045,8 @@ static void _parse_count(Parser_state* state) {
   *ptr = state->s - state->start;
 }
 
-static void _call_parser(Parser_state* state) {
+static int _call_parser(Parser_state* state) {
+  int status = 0;
   switch (state->spec) {
     case 'd':
     case 'i':
@@ -1072,20 +1074,17 @@ static void _call_parser(Parser_state* state) {
       _parse_count(state);
       break;
     default:
-      fprintf(stderr, "unknown conversion type character ‘%c’ in format\n",
-              state->spec);
       state->stop = 1;
+      status = -1;
       break;
   }
+  return status;
 }
 
 int s21_sscanf(const char* str, const char* format, ...) {
   Parser_state state = {.s = str, .start = str, .f = format};
   state.buffer = calloc(s21_strlen(str) + 1, sizeof(char));
-  if (state.buffer == S21_NULL) {
-    fprintf(stderr, "Memory allocation failed\n");
-    return -1;
-  }
+  if (state.buffer == S21_NULL) return -1;
 
   va_start(state.args, format);
   for (; !state.stop && *state.f != '\0'; state.f++) {
@@ -1109,7 +1108,7 @@ int s21_sscanf(const char* str, const char* format, ...) {
         state.length_mod = *state.f++;
       }
       state.spec = *state.f;
-      _call_parser(&state);
+      if (_call_parser(&state) != 0) state.stop = 1;
     } else if (_is_space(*state.f)) {
       while (_is_space(*state.s)) state.s++;
     } else {
@@ -1131,6 +1130,18 @@ char* s21_strchr(const char* str, int c) {
   unsigned char uc = (unsigned char)c;
   while (*str && (unsigned char)*str != uc) str++;
   if ((unsigned char)*str == uc) result = (char*)str;
+
+  return result;
+}
+
+char* s21_strrchr(const char* str, int c) {
+  char* result = S21_NULL;
+  if (!str) return result;
+
+  unsigned char uc = (unsigned char)c;
+  do {
+    if ((unsigned char)*str == uc) result = (char*)str;
+  } while (*str++);
 
   return result;
 }
