@@ -13,7 +13,7 @@ typedef unsigned char byte;
 typedef unsigned long s21_size;
 typedef unsigned char flag;
 
-/*
+/**
  * Finds value in string
  *
  * Scans the initial n bytes of the memory area pointed to by *str for the first
@@ -26,11 +26,11 @@ typedef unsigned char flag;
  * @return The memchr() function returns a pointer to the matching byte or NULL
  * if the character does not occur in the given memory area.
  *
- * @autor raymarka
+ * @author raymarka
  */
 void* s21_memchr(const void* str, int c, s21_size n);
 
-/*
+/**
  * Compare memory areas
  *
  * Scans the initial n bytes of the memory area pointed to by *str for the first
@@ -43,11 +43,11 @@ void* s21_memchr(const void* str, int c, s21_size n);
  * @return The memchr() function returns a pointer to the matching byte or NULL
  * if the character does not occur in the given memory area.
  *
- * @autor raymarka
+ * @author raymarka
  */
 int s21_memcmp(const void* str1, const void* str2, s21_size n);
 
-/*
+/**
  * Copy memory area
  *
  * The  memcpy()  function  copies n bytes from memory area src to memory area
@@ -59,11 +59,11 @@ int s21_memcmp(const void* str1, const void* str2, s21_size n);
  *
  * @return void*  memcpy() function returns a pointer to dest.
  *
- * @autor raymarka
+ * @author raymarka
  */
 void* s21_memcpy(void* dest, const void* src, s21_size n);
 
-/*
+/**
  * Fill memory with a constant byte
  *
  * The memset() function fills the first n bytes of the memory area pointed to
@@ -75,11 +75,11 @@ void* s21_memcpy(void* dest, const void* src, s21_size n);
  *
  * @return void*  The memset() function returns a pointer to the memory area s.
  *
- * @autor raymarka
+ * @author raymarka
  */
 void* s21_memset(void* str, int c, s21_size n);
 
-/*
+/**
  * Append non-null bytes from a source array to a string, and null-terminate the
  * result
  *
@@ -96,11 +96,11 @@ void* s21_memset(void* str, int c, s21_size n);
  *
  * @return char * strncat() returns dst.
  *
- * @autor raymarka
+ * @author raymarka
  */
 char* s21_strncat(char* dest, const char* src, s21_size n);
 
-/**
+/***
  * @brief Appends a copy of the source string to the end of the destination
  * string.
  *
@@ -112,7 +112,7 @@ char* s21_strncat(char* dest, const char* src, s21_size n);
  */
 void s21_strcat(char* dest, const char* src);
 
-/*
+/**
  * Locate character in string
  *
  * The strchr() function returns a pointer to the first occurrence of the
@@ -124,11 +124,11 @@ void s21_strcat(char* dest, const char* src);
  *
  * @return char * strncat() returns dst.
  *
- * @autor raymarka
+ * @author raymarka
  */
 char* s21_strchr(const char* str, int c);
 
-/*
+/**
  * Compare two strings
  *
  * The strcmp() function compares the two strings s1 and s2.
@@ -145,11 +145,11 @@ char* s21_strchr(const char* str, int c);
  * @return  - a negative value if s1 is less than s2
  * @return  - a positive value if s1 is greater than s2.
  *
- * @autor raymarka
+ * @author raymarka
  */
 int s21_strncmp(const char* str1, const char* str2, s21_size n);
 
-/*
+/**
  * Fill a fixed-size buffer with non-null bytes from a string, padding with null
  * bytes as needed
  *
@@ -162,11 +162,11 @@ int s21_strncmp(const char* str1, const char* str2, s21_size n);
  *
  * @return char *dest
  *
- * @autor raymarka
+ * @author raymarka
  */
 char* s21_strncpy(char* dest, const char* src, s21_size n);
 
-/*
+/**
  * Get length of a prefix substring
  *
  * The strcspn() function calculates the length of the initial segment of str1
@@ -178,7 +178,7 @@ char* s21_strncpy(char* dest, const char* src, s21_size n);
  * @return s21_size The strcspn() function returns the number of bytes in the
  * initial segment of s which are not in the string str2
  *
- * @autor raymarka
+ * @author raymarka
  */
 s21_size s21_strcspn(const char* str1, const char* str2);
 
@@ -189,7 +189,7 @@ char* s21_strpbrk(const char* str1, const char* str2);
 char* s21_strrchr(const char* str, int c);
 char* s21_strerror(int errnum);
 
-/**
+/***
  * @brief Read formatted input from str
  *
  * @param str pointer to the source string to be parsed
@@ -200,7 +200,7 @@ char* s21_strerror(int errnum);
  */
 int s21_sscanf(const char* str, const char* format, ...);
 
-/**
+/***
  * @brief Copies a block of memory from one location to another, correctly
  *        handling overlapping memory regions.
  *
@@ -214,7 +214,7 @@ int s21_sscanf(const char* str, const char* format, ...);
  */
 void s21_memmove(char* dest, const char* src, s21_size n);
 
-/**
+/***
  * @brief Creates string according to specified format
  *
  * @param str - pointer to a buffer where final format string will be stored
@@ -226,29 +226,29 @@ void s21_memmove(char* dest, const char* src, s21_size n);
  */
 int s21_sprintf(char* str, const char* format, ...);
 
-/*
+/**
  * Creates copy of str in upperCase
  *
  * @param const char *str
  *
  * @return void* new upper case string allocated in dymanic memory
  *
- * @autor raymarka
+ * @author raymarka
  */
 void* s21_to_upper(const char* str);
 
-/*
+/**
  * Creates copy of str in lower case
  *
  * @param const char *str
  *
  * @return void* new lower case string allocated in dymanic memory
  *
- * @autor raymarka
+ * @author raymarka
  */
 void* s21_to_lower(const char* str);
 
-/*
+/**
  * Inserting str into src at start_index
  *
  * @param const char *src string to insert in
@@ -258,11 +258,11 @@ void* s21_to_lower(const char* str);
  * @return void* new string allocated in dymanic memory where str inserted into
  * src at start_index
  *
- * @autor raymarka
+ * @author raymarka
  */
 void* s21_insert(const char* src, const char* str, s21_size start_index);
 
-/*
+/**
  * Removing prefix and suffix
  *
  * @param const char *src string to trim
@@ -270,7 +270,7 @@ void* s21_insert(const char* src, const char* str, s21_size start_index);
  *
  * @return void* new string allocated in dymanic memory where src is trimmed
  *
- * @autor raymarka
+ * @author raymarka
  */
 void* s21_trim(const char* src, const char* trim_chars);
 

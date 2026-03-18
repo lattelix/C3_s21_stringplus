@@ -87,13 +87,6 @@ START_TEST(test_memcmp_signed_char) {
 }
 END_TEST
 
-// TODO Тут был интересный момент - в примерно 1% тестов тест не проходил
-// (tests/s21_memcmp_test.c:100:F:Core:test_memcmp_vs_std:0: Assertion
-// 'my_result == std_result' failed: my_result == 5, std_result == 1). Скорее
-// всего это связано с некорректным выбором версии функции или оптимизации.
-// Стандарт языка не предписывает возвращать разность, важен только знак.
-// Возможно иногда при оптимизации ставится вариант возвращающий только +-1 а не
-// разность. Просто интересная штука на подумать
 START_TEST(test_memcmp_vs_std) {
   const char str1[] = "Hello, world!";
   const char str2[] = "Hello, world!";

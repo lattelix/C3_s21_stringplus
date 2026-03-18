@@ -33,8 +33,8 @@ END_TEST
 START_TEST(test_strpbrk_not_found) {
   const char str[] = "abcde";
   const char accept[] = "xyz";
-  void* expected = strpbrk(str, accept);
-  void* result = s21_strpbrk(str, accept);
+  const void* expected = strpbrk(str, accept);
+  const void* result = s21_strpbrk(str, accept);
   ck_assert_ptr_eq(result, expected);
 }
 END_TEST
@@ -42,8 +42,8 @@ END_TEST
 START_TEST(test_strpbrk_empty_accept) {
   const char str[] = "abcde";
   const char accept[] = "";
-  void* expected = strpbrk(str, accept);
-  void* result = s21_strpbrk(str, accept);
+  const void* expected = strpbrk(str, accept);
+  const void* result = s21_strpbrk(str, accept);
   ck_assert_ptr_eq(result, expected);
 }
 END_TEST
@@ -51,8 +51,8 @@ END_TEST
 START_TEST(test_strpbrk_empty_str1) {
   const char str[] = "";
   const char accept[] = "abc";
-  void* expected = strpbrk(str, accept);
-  void* result = s21_strpbrk(str, accept);
+  const void* expected = strpbrk(str, accept);
+  const void* result = s21_strpbrk(str, accept);
   ck_assert_ptr_eq(result, expected);
 }
 END_TEST

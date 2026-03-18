@@ -1,14 +1,14 @@
+#TODO По заданию: Предусмотри Makefile для сборки библиотеки и тестов 
+# (с целями all, clean, test, s21_string.a, gcov_report).
+
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -std=c11 -I.
-CHECK_CFLAGS = $(shell pkg-config --cflags check)
+CFLAGS = -Wall -Wextra -std=c11 -Werror -I.
+LDFLAGS = --coverage
 LIBS = $(shell pkg-config --libs check)
-COVERAGE_FLAGS = --coverage
-LDFLAGS = $(COVERAGE_FLAGS)
 
 TARGET_DIR = ../build
 TESTS_DIR = ./tests
 COVERAGE_DIR = ./coverage
-REPORT_DIR = report
 
 MAIN_TEST = s21_string_tests.c
 
@@ -20,9 +20,12 @@ LIB_A = $(TARGET_DIR)/s21_string.a
 
 TEST_EXEC = $(TARGET_DIR)/s21_string_test
 
-.PHONY: all clean start test format rebuild report gcov_report
+.PHONY: all clean start
 
-all: s21_string.a $(TEST_EXEC)
+all: $(TEST_EXEC)
+
+s21_string.a: $(LIB_A)
+
 
 $(TARGET_DIR):
 	mkdir -p $@
@@ -31,44 +34,39 @@ $(COVERAGE_DIR):
 	mkdir -p $@
 
 $(LIB_OBJ): s21_string.c | $(TARGET_DIR)
-	$(CC) $(CFLAGS) $(COVERAGE_FLAGS) -c $(abspath $<) -o $@
+	$(CC) --coverage $(CFLAGS)  -c $< -o $@
 
 $(LIB_A): $(LIB_OBJ)
 	ar rcs $@ $^
-
-s21_string.a: $(LIB_A)
-	cp $(LIB_A) $@
+	cp $(LIB_A) ./.
+	cp $(LIB_A) ./libs21_string.a
 
 $(TESTS_DIR)/%.o: $(TESTS_DIR)/%.c | $(TARGET_DIR)
-	$(CC) $(CFLAGS) $(CHECK_CFLAGS) $(COVERAGE_FLAGS) -c $(abspath $<) -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(TARGET_DIR)/s21_string_tests.o: $(MAIN_TEST) | $(TARGET_DIR)
-	$(CC) $(CFLAGS) $(CHECK_CFLAGS) $(COVERAGE_FLAGS) -c $(abspath $<) -o $@
+	$(CC) $(CFLAGS)  -c $< -o $@ 
 
 $(TEST_EXEC): $(TARGET_DIR)/s21_string_tests.o $(TEST_OBJECTS) $(LIB_A)
 	$(CC) $(CFLAGS) $(LDFLAGS) $^ $(LIBS) -o $@
 	chmod +x $@
 
 test: $(TEST_EXEC)
-	CK_FORK=no ./$(TEST_EXEC)
+	./$(TEST_EXEC)
 
-start: test
-
-gcov_report: clean $(TEST_EXEC)
-	CK_FORK=no ./$(TEST_EXEC)
-	ln -sf $(abspath s21_string.c) $(TARGET_DIR)/s21_string.c
-	ln -sf $(abspath $(MAIN_TEST)) $(TARGET_DIR)/s21_string_tests.c
-	lcov --capture --ignore-errors source --directory . --directory $(TARGET_DIR) --output-file coverage.info
-	lcov --remove coverage.info '/usr/*' '/opt/*' --ignore-errors unused --output-file coverage.info
-	genhtml coverage.info --output-directory $(REPORT_DIR)
-
-report: gcov_report
+gcov_report: rebuild | $(COVERAGE_DIR)
+	./$(TEST_EXEC)
+	gcovr -r . --object-directory=../build/ --html --html-details -o $(COVERAGE_DIR)/coverage.html
 
 clean:
-	rm -f $(TESTS_DIR)/*.o $(TARGET_DIR)/* $(TESTS_DIR)/*.gc* $(TARGET_DIR)/*.gc* *.gcda *.gcno *.info *.html *.css $(TEST_EXEC) s21_string.a
-	rm -rf $(COVERAGE_DIR)/* $(REPORT_DIR)
+	rm -f $(TESTS_DIR)/*.o $(TARGET_DIR)/* $(TESTS_DIR)/*.gc* *.html *.css $(TEST_EXEC) $(COVERAGE_DIR)/*
 
 format:
-	clang-format -i ./tests/*.c *.c
+	cp ../materials/linters/.clang-format .
+	clang-format -i ./tests/*.[hc] *.[hc]
+	clang-format -n ./tests/*.[hc] *.[hc]
+
+check:
+	cppcheck --enable=All *.c *.h ./tests/*.c
 
 rebuild: clean all

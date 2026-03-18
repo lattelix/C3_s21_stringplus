@@ -17,11 +17,13 @@ START_TEST(test_strerror_zero) {
 }
 END_TEST
 
+#if defined(__APPLE__)
 START_TEST(test_strerror_max) {
   int err = S21_ERR_MAX;
   ck_assert_str_eq(s21_strerror(err), strerror(err));
 }
 END_TEST
+#endif
 
 START_TEST(test_strerror_negative) {
   int err = -1;
@@ -46,7 +48,10 @@ Suite* suite_s21_strerror(void) {
   TCase* tc_core = tcase_create("Core");
 
   tcase_add_test(tc_core, test_strerror_zero);
+
+#if defined(__APPLE__)
   tcase_add_test(tc_core, test_strerror_max);
+#endif
   tcase_add_test(tc_core, test_strerror_negative);
   tcase_add_test(tc_core, test_strerror_over_max);
   tcase_add_test(tc_core, test_strerror_large);

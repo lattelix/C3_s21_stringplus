@@ -79,11 +79,6 @@ s21_size s21_strcspn(const char* str1, const char* str2) {
   return result;
 }
 
-// char *strerror(int errnum){ //TODO тут пока ничего не понятно
-//   char* result;
-//   return result;
-// }
-
 s21_size s21_strlen(const char* str) {
   s21_size result = 0;
   while (*(str++)) result++;
@@ -888,10 +883,6 @@ static void _record_float(Parser_state* state, const long double* value) {
   if (state->length_mod == 'L') {
     long double* ptr = va_arg(state->args, long double*);
     *ptr = *value;
-    // TODO по заданию 'l' не применяется к float, делаем для double - нужно
-    // добавить тест } else if (state->length_mod == 'l') {
-    //   double* ptr = va_arg(state->args, double*);
-    //   *ptr = *value;
   } else {
     float* ptr = va_arg(state->args, float*);
     *ptr = *value;

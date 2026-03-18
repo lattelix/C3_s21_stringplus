@@ -174,7 +174,7 @@ START_TEST(test_sscanf_string) {
 END_TEST
 
 START_TEST(test_sscanf_pointer) {
-  void *base_ptr = (void *)(uintptr_t)100, *s21_ptr = (void *)(uintptr_t)100;
+  void *base_ptr = (void*)(uintptr_t)100, *s21_ptr = (void*)(uintptr_t)100;
   int base_res, s21_res;
 
   base_res = sscanf("0x7fff1234", "%p", &base_ptr);
@@ -182,7 +182,7 @@ START_TEST(test_sscanf_pointer) {
   ck_assert_int_eq(base_res, s21_res);
   ck_assert_ptr_eq(base_ptr, s21_ptr);
 
-  base_ptr = s21_ptr = (void *)(uintptr_t)100;
+  base_ptr = s21_ptr = (void*)(uintptr_t)100;
   base_res = sscanf("7fff1234", "%p", &base_ptr);
   s21_res = s21_sscanf("7fff1234", "%p", &s21_ptr);
   ck_assert_int_eq(base_res, s21_res);
@@ -880,18 +880,6 @@ START_TEST(test_sscanf_symbols_in_format) {
   ck_assert_int_eq(base_int, s21_int);
 }
 END_TEST
-// TODO Нужен ли этот тест?
-// START_TEST(test_sscanf_unknown_spec) {
-//   int base_a = 100, base_b = 100, s21_a = 100, s21_b = 100;
-//   int base_res, s21_res;
-
-//   base_res = sscanf("123 456", "%d %w %d", &base_a, &base_b);
-//   s21_res = s21_sscanf("123 456", "%d %w %d", &s21_a, &s21_b);
-//   ck_assert_int_eq(base_res, s21_res);
-//   ck_assert_int_eq(base_a, s21_a);
-//   ck_assert_int_eq(base_b, s21_b);
-// }
-// END_TEST
 
 START_TEST(test_sscanf_wchar) {
   wchar_t base_str[10] = {0}, s21_str[10] = {0}, base_ch, s21_ch;
@@ -977,7 +965,6 @@ Suite* suite_s21_sscanf(void) {
   tcase_add_test(tc_core, test_sscanf_EOF_and_positive_count);
   tcase_add_test(tc_core, test_sscanf_char_with_width);
   tcase_add_test(tc_core, test_sscanf_symbols_in_format);
-  // tcase_add_test(tc_core, test_sscanf_unknown_spec);
   tcase_add_test(tc_core, test_sscanf_wchar);
 
   suite_add_tcase(suite, tc_core);

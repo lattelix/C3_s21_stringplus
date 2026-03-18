@@ -5,6 +5,8 @@
 
 #include "../s21_string.h"
 
+static int sign(int x) { return (x > 0) - (x < 0); }
+
 START_TEST(test_strncmp_equal_short_n) {
   const char str1[] = "Hello";
   const char str2[] = "Hello";
@@ -91,29 +93,9 @@ START_TEST(test_strncmp_empty_vs_nonempty) {
   int n = 3;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
-  ck_assert_int_eq(result, expected);
+  ck_assert_int_eq(sign(result), sign(expected));
 }
 END_TEST
-
-// START_TEST(test_strncmp_both_empty) { // TODO remove this?
-//   char str1[] = "";
-//   char str2[] = "";
-//   int n = 5;
-//   int expected = strncmp(str1, str2, n);
-//   int result = s21_strncmp(str1, str2, n);
-//   ck_assert_int_eq(result, expected);
-// }
-// END_TEST
-
-// START_TEST(test_strncmp_n_bigger) { // TODO remove this?
-//   char str1[] = "abc";
-//   char str2[] = "abc";
-//   int n = 10;
-//   int expected = strncmp(str1, str2, n);
-//   int result = s21_strncmp(str1, str2, n);
-//   ck_assert_int_eq(result, expected);
-// }
-// END_TEST
 
 START_TEST(test_strncmp_until_null) {
   const char str1[] = "abc\0def";
@@ -141,7 +123,7 @@ START_TEST(test_strncmp_negative) {
   int n = 1;
   int expected = strncmp(s1, s2, n);
   int result = s21_strncmp(s1, s2, n);
-  ck_assert_int_eq(result, expected);
+  ck_assert_int_eq(sign(result), sign(expected));
 }
 END_TEST
 
@@ -181,7 +163,7 @@ START_TEST(test_strncmp_prefix_longer_n) {
   int n = 3;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
-  ck_assert_int_eq(result, expected);
+  ck_assert_int_eq(sign(result), sign(expected));
 }
 END_TEST
 
@@ -191,7 +173,7 @@ START_TEST(test_strncmp_shorter_prefix) {
   int n = 3;
   int expected = strncmp(str1, str2, n);
   int result = s21_strncmp(str1, str2, n);
-  ck_assert_int_eq(result, expected);
+  ck_assert_int_eq(sign(result), sign(expected));
 }
 END_TEST
 
@@ -208,11 +190,9 @@ Suite *suite_s21_strncmp(void) {
   tcase_add_test(tc_core, test_strncmp_prefix);
   tcase_add_test(tc_core, test_strncmp_zero_len);
   tcase_add_test(tc_core, test_strncmp_empty_vs_nonempty);
-  //   tcase_add_test(tc_core, test_strncmp_both_empty); //TODO remove?
   tcase_add_test(tc_core, test_strncmp_until_null);
   tcase_add_test(tc_core, test_strncmp_unsigned_char);
   tcase_add_test(tc_core, test_strncmp_negative);
-  //   tcase_add_test(tc_core, test_strncmp_n_bigger); //TODO remove?
   tcase_add_test(tc_core, test_strncmp_one_byte_equal);
   tcase_add_test(tc_core, test_strncmp_one_byte_diff);
   tcase_add_test(tc_core, test_strncmp_digits);
