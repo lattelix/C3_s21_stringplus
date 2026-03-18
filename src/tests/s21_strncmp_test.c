@@ -111,8 +111,8 @@ START_TEST(test_strncmp_unsigned_char) {
   const unsigned char s1[] = {0xFE, 'b', 0};
   const unsigned char s2[] = {0xFF, 'b', 0};
   int n = 2;
-  int expected = strncmp((const char *)s1, (const char *)s2, n);
-  int result = s21_strncmp((const char *)s1, (const char *)s2, n);
+  int expected = strncmp((const char*)s1, (const char*)s2, n);
+  int result = s21_strncmp((const char*)s1, (const char*)s2, n);
   ck_assert_int_eq(result, expected);
 }
 END_TEST
@@ -177,9 +177,9 @@ START_TEST(test_strncmp_shorter_prefix) {
 }
 END_TEST
 
-Suite *suite_s21_strncmp(void) {
-  Suite *suite = suite_create("s21_strncmp");
-  TCase *tc_core = tcase_create("Core");
+Suite* suite_s21_strncmp(void) {
+  Suite* suite = suite_create("s21_strncmp");
+  TCase* tc_core = tcase_create("Core");
 
   tcase_add_test(tc_core, test_strncmp_equal_short_n);
   tcase_add_test(tc_core, test_strncmp_equal_exact);

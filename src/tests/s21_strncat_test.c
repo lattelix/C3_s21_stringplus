@@ -8,7 +8,7 @@
 START_TEST(test_strncat_normal) {
   char dest[20] = "Hello ";
   const char src[] = "world!";
-  char *result = s21_strncat(dest, src, 3);
+  char* result = s21_strncat(dest, src, 3);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "Hello wor");
 }
@@ -17,7 +17,7 @@ END_TEST
 START_TEST(test_strncat_full) {
   char dest[20] = "Hello ";
   const char src[] = "world!";
-  char *result = s21_strncat(dest, src, 10);
+  char* result = s21_strncat(dest, src, 10);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "Hello world!");
 }
@@ -26,7 +26,7 @@ END_TEST
 START_TEST(test_strncat_zero_n) {
   char dest[20] = "Hello";
   const char src[] = " world!";
-  char *result = s21_strncat(dest, src, 0);
+  char* result = s21_strncat(dest, src, 0);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "Hello");
 }
@@ -35,7 +35,7 @@ END_TEST
 START_TEST(test_strncat_empty_dest) {
   char dest[20] = "";
   const char src[] = "Hello";
-  char *result = s21_strncat(dest, src, 5);
+  char* result = s21_strncat(dest, src, 5);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "Hello");
 }
@@ -44,7 +44,7 @@ END_TEST
 START_TEST(test_strncat_empty_src) {
   char dest[20] = "Hello";
   const char src[] = "";
-  char *result = s21_strncat(dest, src, 10);
+  char* result = s21_strncat(dest, src, 10);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "Hello");
 }
@@ -53,7 +53,7 @@ END_TEST
 START_TEST(test_strncat_partial) {
   char dest[20] = "abc";
   const char src[] = "defghijk";
-  char *result = s21_strncat(dest, src, 3);
+  char* result = s21_strncat(dest, src, 3);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "abcdef");
 }
@@ -62,7 +62,7 @@ END_TEST
 START_TEST(test_strncat_n_large) {
   char dest[30] = "start";
   const char src[] = "end";
-  char *result = s21_strncat(dest, src, 100);
+  char* result = s21_strncat(dest, src, 100);
   ck_assert_ptr_eq(result, dest);
   ck_assert_str_eq(dest, "startend");
 }
@@ -112,14 +112,14 @@ END_TEST
 START_TEST(test_strncat_dst_ptr_not_changed) {
   char dest[20] = "Hello ";
   const char src[] = "world";
-  char *ptr = s21_strncat(dest, src, 5);
+  char* ptr = s21_strncat(dest, src, 5);
   ck_assert_ptr_eq(dest, ptr);
 }
 END_TEST
 
-Suite *suite_s21_strncat(void) {
-  Suite *suite = suite_create("s21_strncat");
-  TCase *tc_core = tcase_create("Core");
+Suite* suite_s21_strncat(void) {
+  Suite* suite = suite_create("s21_strncat");
+  TCase* tc_core = tcase_create("Core");
 
   tcase_add_test(tc_core, test_strncat_normal);
   tcase_add_test(tc_core, test_strncat_full);

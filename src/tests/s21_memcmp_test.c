@@ -107,9 +107,9 @@ START_TEST(test_memcmp_vs_std) {
 }
 END_TEST
 
-Suite *suite_s21_memcmp(void) {
-  Suite *suite = suite_create("s21_memcmp");
-  TCase *tc_core = tcase_create("Core");
+Suite* suite_s21_memcmp(void) {
+  Suite* suite = suite_create("s21_memcmp");
+  TCase* tc_core = tcase_create("Core");
 
   tcase_add_test(tc_core, test_memcmp_equal);
   tcase_add_test(tc_core, test_memcmp_diff_first);
