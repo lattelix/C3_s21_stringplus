@@ -4,6 +4,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11 -I.
 LDFLAGS = --coverage
+CHECK_CFLAGS = $(shell pkg-config --cflags check)
 LIBS = $(shell pkg-config --libs check)
 
 TARGET_DIR = ../build
@@ -37,10 +38,10 @@ $(LIB_A): $(LIB_OBJ)
 	ar rcs $@ $^
 
 $(TESTS_DIR)/%.o: $(TESTS_DIR)/%.c | $(TARGET_DIR)
-	$(CC) $(CFLAGS)  -c $< -o $@
+	$(CC) $(CFLAGS) $(CHECK_CFLAGS)  -c $< -o $@
 
 $(TARGET_DIR)/s21_string_tests.o: $(MAIN_TEST) | $(TARGET_DIR)
-	$(CC) $(CFLAGS)  -c $< -o $@ 
+	$(CC) $(CFLAGS) $(CHECK_CFLAGS)  -c $< -o $@ 
 
 $(TEST_EXEC): $(TARGET_DIR)/s21_string_tests.o $(TEST_OBJECTS) $(LIB_A)
 	$(CC) $(CFLAGS) $(LDFLAGS) $^ $(LIBS) -o $@

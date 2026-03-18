@@ -50,18 +50,6 @@ void s21_strcat(char *dest, const char *src) {
     ;
 }
 
-char *s21_strchr(const char *str, int c) {
-  int pos = -1;
-  for (s21_size i = 0; i < s21_strlen(str) + 1 && (pos == -1); i++)
-    if (str[i] == (signed char)c)
-      pos = i;
-  return pos == -1 ? S21_NULL
-                   : (char *)str +
-                         pos; // TODO преобразование решает проблему от gcc -
-                              // warning: return discards ‘const’ qualifier from
-                              // pointer target type [-Wdiscarded-qualifiers]
-}
-
 int s21_strncmp(const char *str1, const char *str2, s21_size n) {
   int result = 0;
   for (s21_size i = 0; i < n && (str1[i] || str2[i]) && !result;
@@ -254,9 +242,9 @@ static const char *_parse_flags(const char *f, _format_t *fs) {
   return f;
 }
 
-static const char *_parse_width(const char *f, _format_t *fs, va_list args) {
+static const char *_parse_width(const char *f, _format_t *fs, va_list *args) {
   if (*f == '*') {
-    fs->width = va_arg(args, int);
+    fs->width = va_arg(*args, int);
     if (fs->width < 0) {
       fs->flag_minus = 1;
       fs->width = -fs->width;
@@ -272,12 +260,12 @@ static const char *_parse_width(const char *f, _format_t *fs, va_list args) {
 }
 
 static const char *_parse_precision(const char *f, _format_t *fs,
-                                    va_list args) {
+                                    va_list *args) {
   if (*f == '.') {
     f++;
     fs->precision_specified = 1;
     if (*f == '*') {
-      fs->precision = va_arg(args, int);
+      fs->precision = va_arg(*args, int);
       f++;
     } else {
       while (_is_digit(*f)) {
@@ -661,8 +649,8 @@ int s21_sprintf(char *str, const char *format, ...) {
       _format_t fs = {0};
 
       format = _parse_flags(format, &fs);
-      format = _parse_width(format, &fs, args);
-      format = _parse_precision(format, &fs, args);
+      format = _parse_width(format, &fs, &args);
+      format = _parse_precision(format, &fs, &args);
       format = _parse_length(format, &fs);
 
       fs.spec = *format;
@@ -1401,7 +1389,8 @@ char* s21_strerror(int errnum) {
       "Policy not found",
       "State not recoverable",
       "Previous owner died",
-      "Interface output queue is full"};
+      "Interface output queue is full",
+      "Capabilities insufficient"};
   static const char* s21_unknown_prefix = "Unknown error: ";
 #elif defined(__linux__)
   static const char* s21_errlist[] = {
