@@ -58,3 +58,5 @@ coverage
 *.o
 
 .clang-format
+.DS_Store
+.vscode
