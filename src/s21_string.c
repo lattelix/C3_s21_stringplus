@@ -6,66 +6,72 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void* s21_memchr(const void* str, int c, s21_size n) {
-  void* result = S21_NULL;
-  const byte* ptr = str;
+void *s21_memchr(const void *str, int c, s21_size n) {
+  void *result = S21_NULL;
+  const byte *ptr = str;
   for (s21_size i = 0; i < n && !result; i++)
-    if (ptr[i] == (byte)c) result = (void*)&ptr[i];
+    if (ptr[i] == (byte)c)
+      result = (void *)&ptr[i];
   return result;
 }
 
-int s21_memcmp(const void* str1, const void* str2, s21_size n) {
+int s21_memcmp(const void *str1, const void *str2, s21_size n) {
   int result = 0;
   for (s21_size i = 0; i < n && !result; i++) {
-    result = ((char*)str1)[i] - ((char*)str2)[i];
+    result = ((char *)str1)[i] - ((char *)str2)[i];
   }
   return result;
 }
 
-void* s21_memcpy(void* dest, const void* src, s21_size n) {
-  for (s21_size i = 0; i < n; i++) ((byte*)dest)[i] = ((byte*)src)[i];
+void *s21_memcpy(void *dest, const void *src, s21_size n) {
+  for (s21_size i = 0; i < n; i++)
+    ((byte *)dest)[i] = ((byte *)src)[i];
   return dest;
 }
 
-void* s21_memset(void* str, int c, s21_size n) {
-  for (s21_size i = 0; i < n; i++) ((byte*)str)[i] = (byte)c;
+void *s21_memset(void *str, int c, s21_size n) {
+  for (s21_size i = 0; i < n; i++)
+    ((byte *)str)[i] = (byte)c;
   return str;
 }
 
-char* s21_strncat(char* dest, const char* src, s21_size n) {
-  char* inner = dest + s21_strlen(dest);
-  for (s21_size i = 0; i < n && *(src + i); i++) *(inner++) = *(src + i);
+char *s21_strncat(char *dest, const char *src, s21_size n) {
+  char *inner = dest + s21_strlen(dest);
+  for (s21_size i = 0; i < n && *(src + i); i++)
+    *(inner++) = *(src + i);
   *(++inner) = '\0';
   return dest;
 }
 
-void s21_strcat(char* dest, const char* src) {
-  while (*dest) dest++;
-  while ((*dest++ = *src++));
+void s21_strcat(char *dest, const char *src) {
+  while (*dest)
+    dest++;
+  while ((*dest++ = *src++))
+    ;
 }
 
-char* s21_strchr(const char* str, int c) {
+char *s21_strchr(const char *str, int c) {
   int pos = -1;
   for (s21_size i = 0; i < s21_strlen(str) + 1 && (pos == -1); i++)
-    if (str[i] == (signed char)c) pos = i;
-  return pos == -1
-             ? S21_NULL
-             : (char*)str +
-                   pos;  // TODO преобразование решает проблему от gcc -
-                         // warning: return discards ‘const’ qualifier from
-                         // pointer target type [-Wdiscarded-qualifiers]
+    if (str[i] == (signed char)c)
+      pos = i;
+  return pos == -1 ? S21_NULL
+                   : (char *)str +
+                         pos; // TODO преобразование решает проблему от gcc -
+                              // warning: return discards ‘const’ qualifier from
+                              // pointer target type [-Wdiscarded-qualifiers]
 }
 
-int s21_strncmp(const char* str1, const char* str2, s21_size n) {
+int s21_strncmp(const char *str1, const char *str2, s21_size n) {
   int result = 0;
   for (s21_size i = 0; i < n && (str1[i] || str2[i]) && !result;
-       i++) {  //(str1[i] || str2[i]) для случая где оба в одно время \0
+       i++) { //(str1[i] || str2[i]) для случая где оба в одно время \0
     result = (byte)str1[i] - (byte)str2[i];
   }
   return result;
 }
 
-char* s21_strncpy(char* dest, const char* src, s21_size n) {
+char *s21_strncpy(char *dest, const char *src, s21_size n) {
   s21_size src_len = s21_strlen(src);
   for (s21_size i = 0; i < n; i++) {
     if (i <= src_len)
@@ -76,7 +82,7 @@ char* s21_strncpy(char* dest, const char* src, s21_size n) {
   return dest;
 }
 
-s21_size s21_strcspn(const char* str1, const char* str2) {
+s21_size s21_strcspn(const char *str1, const char *str2) {
   byte inner_array[256] = {0};
   s21_size result = 0;
   for (s21_size i = 0; i < s21_strlen(str2); i++)
@@ -95,14 +101,15 @@ s21_size s21_strcspn(const char* str1, const char* str2) {
 //   return result;
 // }
 
-s21_size s21_strlen(const char* str) {
+s21_size s21_strlen(const char *str) {
   s21_size result = 0;
-  while (*(str++)) result++;
+  while (*(str++))
+    result++;
   return result;
 }
 
-void* s21_to_upper(const char* str) {
-  char* result;
+void *s21_to_upper(const char *str) {
+  char *result;
   if (str) {
     s21_size len = s21_strlen(str);
     result = calloc(len + 1, sizeof(byte));
@@ -113,11 +120,11 @@ void* s21_to_upper(const char* str) {
         result[i] = str[i];
     }
   }
-  return str ? (void*)result : S21_NULL;
+  return str ? (void *)result : S21_NULL;
 }
 
-void* s21_to_lower(const char* str) {
-  char* result;
+void *s21_to_lower(const char *str) {
+  char *result;
   if (str) {
     s21_size len = s21_strlen(str);
     result = calloc(len + 1, sizeof(byte));
@@ -128,11 +135,11 @@ void* s21_to_lower(const char* str) {
         result[i] = str[i];
     }
   }
-  return str ? (void*)result : S21_NULL;
+  return str ? (void *)result : S21_NULL;
 }
 
-void* s21_insert(const char* src, const char* str, s21_size start_index) {
-  char* result = NULL;
+void *s21_insert(const char *src, const char *str, s21_size start_index) {
+  char *result = NULL;
   if (src && str && start_index < s21_strlen(src) + 1) {
     s21_size insertion_length = s21_strlen(str);
     s21_size total_size = s21_strlen(src) + insertion_length;
@@ -146,11 +153,11 @@ void* s21_insert(const char* src, const char* str, s21_size start_index) {
         result[i] = src[i - insertion_length];
     }
   }
-  return (void*)result;
+  return (void *)result;
 }
 
-void* s21_trim(const char* src, const char* trim_chars) {
-  char* result = S21_NULL;
+void *s21_trim(const char *src, const char *trim_chars) {
+  char *result = S21_NULL;
   if (src && trim_chars) {
     byte symbols[256] = {0};
     s21_size len = s21_strlen(src);
@@ -174,11 +181,13 @@ void* s21_trim(const char* src, const char* trim_chars) {
   return result;
 }
 
-void s21_memmove(char* dest, const char* src, s21_size n) {
+void s21_memmove(char *dest, const char *src, s21_size n) {
   if (dest < src) {
-    for (s21_size i = 0; i < n; i++) dest[i] = src[i];
+    for (s21_size i = 0; i < n; i++)
+      dest[i] = src[i];
   } else {
-    for (s21_size i = n; i > 0; i--) dest[i - 1] = src[i - 1];
+    for (s21_size i = n; i > 0; i--)
+      dest[i - 1] = src[i - 1];
   }
 }
 
@@ -199,7 +208,7 @@ typedef struct {
 
 static int _is_digit(char c) { return c >= '0' && c <= '9'; }
 
-static void _reverse(char* str) {
+static void _reverse(char *str) {
   int i = 0, j = s21_strlen(str) - 1;
   while (i < j) {
     char tmp = str[i];
@@ -208,7 +217,7 @@ static void _reverse(char* str) {
   }
 }
 
-static void _utoa_base(uint64_t value, int base, char* buf, int upper) {
+static void _utoa_base(uint64_t value, int base, char *buf, int upper) {
   int i = 0;
   if (value == 0) {
     buf[i++] = '0';
@@ -226,7 +235,7 @@ static void _utoa_base(uint64_t value, int base, char* buf, int upper) {
   _reverse(buf);
 }
 
-static const char* _parse_flags(const char* f, _format_t* fs) {
+static const char *_parse_flags(const char *f, _format_t *fs) {
   while (*f) {
     if (*f == '-')
       fs->flag_minus = 1;
@@ -245,7 +254,7 @@ static const char* _parse_flags(const char* f, _format_t* fs) {
   return f;
 }
 
-static const char* _parse_width(const char* f, _format_t* fs, va_list args) {
+static const char *_parse_width(const char *f, _format_t *fs, va_list args) {
   if (*f == '*') {
     fs->width = va_arg(args, int);
     if (fs->width < 0) {
@@ -262,7 +271,7 @@ static const char* _parse_width(const char* f, _format_t* fs, va_list args) {
   return f;
 }
 
-static const char* _parse_precision(const char* f, _format_t* fs,
+static const char *_parse_precision(const char *f, _format_t *fs,
                                     va_list args) {
   if (*f == '.') {
     f++;
@@ -280,7 +289,7 @@ static const char* _parse_precision(const char* f, _format_t* fs,
   return f;
 }
 
-static const char* _parse_length(const char* f, _format_t* fs) {
+static const char *_parse_length(const char *f, _format_t *fs) {
   if (*f == 'h' || *f == 'l' || *f == 'L') {
     fs->length = *f;
     f++;
@@ -288,34 +297,38 @@ static const char* _parse_length(const char* f, _format_t* fs) {
   return f;
 }
 
-static int _apply_width(char* dst, _format_t* fs, char* buf) {
+static int _apply_width(char *dst, _format_t *fs, char *buf) {
   int len = s21_strlen(buf);
   int pad = fs->width > len ? fs->width - len : 0;
   int written = 0;
 
   if (!fs->flag_minus) {
     char pad_char = fs->flag_zero && !fs->precision_specified ? '0' : ' ';
-    while (pad--) dst[written++] = pad_char;
+    while (pad--)
+      dst[written++] = pad_char;
   }
 
   s21_memcpy(dst + written, buf, len);
   written += len;
 
   if (fs->flag_minus) {
-    while (pad--) dst[written++] = ' ';
+    while (pad--)
+      dst[written++] = ' ';
   }
 
   return written;
 }
 
-static void _float_to_str(char* buf, _format_t* fs, long double value) {
-  if (!fs->precision_specified) fs->precision = 6;
+static void _float_to_str(char *buf, _format_t *fs, long double value) {
+  if (!fs->precision_specified)
+    fs->precision = 6;
 
   long long int_part = (long long)value;
   long double frac = value - int_part;
 
   long double round = 0.5;
-  for (int i = 0; i < fs->precision; i++) round /= 10.0;
+  for (int i = 0; i < fs->precision; i++)
+    round /= 10.0;
 
   frac += round;
 
@@ -333,7 +346,8 @@ static void _float_to_str(char* buf, _format_t* fs, long double value) {
   s21_memcpy(buf + pos, intbuf, len);
   pos += len;
 
-  if (fs->precision > 0 || fs->flag_hash) buf[pos++] = '.';
+  if (fs->precision > 0 || fs->flag_hash)
+    buf[pos++] = '.';
 
   for (int i = 0; i < fs->precision; i++) {
     frac *= 10;
@@ -345,7 +359,7 @@ static void _float_to_str(char* buf, _format_t* fs, long double value) {
   buf[pos] = '\0';
 }
 
-static int _format_float(char* dst, _format_t* fs, long double value,
+static int _format_float(char *dst, _format_t *fs, long double value,
                          int negative) {
   char num[256];
 
@@ -370,9 +384,10 @@ static int _format_float(char* dst, _format_t* fs, long double value,
   return _apply_width(dst, fs, buf);
 }
 
-static int _format_exp(char* dst, _format_t* fs, long double value,
+static int _format_exp(char *dst, _format_t *fs, long double value,
                        int negative, int upper) {
-  if (!fs->precision_specified) fs->precision = 6;
+  if (!fs->precision_specified)
+    fs->precision = 6;
 
   int exp = 0;
 
@@ -419,7 +434,7 @@ static int _format_exp(char* dst, _format_t* fs, long double value,
   return _apply_width(dst, fs, buf);
 }
 
-static int _write_sign(char* buf, _format_t* fs, int negative) {
+static int _write_sign(char *buf, _format_t *fs, int negative) {
   int pos = 0;
   if (negative)
     buf[pos++] = '-';
@@ -430,22 +445,25 @@ static int _write_sign(char* buf, _format_t* fs, int negative) {
   return pos;
 }
 
-static void _trim_trailing_zeros(char* buf, int hash_flag) {
-  if (hash_flag) return;
+static void _trim_trailing_zeros(char *buf, int hash_flag) {
+  if (hash_flag)
+    return;
 
   int len = s21_strlen(buf);
   int dot = -1;
   int exp_pos = -1;
 
   for (int i = 0; i < len; i++) {
-    if (buf[i] == '.' && dot == -1) dot = i;
+    if (buf[i] == '.' && dot == -1)
+      dot = i;
     if (buf[i] == 'e' || buf[i] == 'E') {
       exp_pos = i;
       break;
     }
   }
 
-  if (dot == -1) return;
+  if (dot == -1)
+    return;
 
   int end = (exp_pos == -1) ? len - 1 : exp_pos - 1;
 
@@ -466,10 +484,12 @@ static void _trim_trailing_zeros(char* buf, int hash_flag) {
   }
 }
 
-static int _format_g(char* dst, _format_t* fs, double value, int negative,
+static int _format_g(char *dst, _format_t *fs, double value, int negative,
                      int upper) {
-  if (!fs->precision_specified) fs->precision = 6;
-  if (fs->precision == 0) fs->precision = 1;
+  if (!fs->precision_specified)
+    fs->precision = 6;
+  if (fs->precision == 0)
+    fs->precision = 1;
 
   int exp = 0;
   double norm = value;
@@ -507,7 +527,8 @@ static int _format_g(char* dst, _format_t* fs, double value, int negative,
     }
   } else {
     int frac_precision = fs->precision - (exp + 1);
-    if (frac_precision < 0) frac_precision = 0;
+    if (frac_precision < 0)
+      frac_precision = 0;
     tmp_fs.precision = frac_precision;
     _float_to_str(num, &tmp_fs, value);
   }
@@ -535,7 +556,7 @@ static int _format_g(char* dst, _format_t* fs, double value, int negative,
   return _apply_width(dst, fs, buf);
 }
 
-static int _format_integer(char* dst, _format_t* fs, uint64_t value,
+static int _format_integer(char *dst, _format_t *fs, uint64_t value,
                            int negative, int base, int upper) {
   char num[256];
   char buf[256];
@@ -590,10 +611,14 @@ static int _format_integer(char* dst, _format_t* fs, uint64_t value,
       fs->width > total_len) {
     int zero_pad = fs->width - total_len;
 
-    if (sign_len) buf[pos++] = sign[0];
-    for (int i = 0; i < prefix_len; i++) buf[pos++] = prefix[i];
-    while (zero_pad-- > 0) buf[pos++] = '0';
-    for (int i = 0; i < num_len; i++) buf[pos++] = num[i];
+    if (sign_len)
+      buf[pos++] = sign[0];
+    for (int i = 0; i < prefix_len; i++)
+      buf[pos++] = prefix[i];
+    while (zero_pad-- > 0)
+      buf[pos++] = '0';
+    for (int i = 0; i < num_len; i++)
+      buf[pos++] = num[i];
     buf[pos] = '\0';
 
     return _apply_width(dst, fs, buf);
@@ -601,18 +626,21 @@ static int _format_integer(char* dst, _format_t* fs, uint64_t value,
 
   buf[0] = '\0';
 
-  if (sign_len) s21_strcat(buf, sign);
-  if (prefix_len) s21_strcat(buf, prefix);
+  if (sign_len)
+    s21_strcat(buf, sign);
+  if (prefix_len)
+    s21_strcat(buf, prefix);
   s21_strcat(buf, num);
 
   return _apply_width(dst, fs, buf);
 }
 
-static int _format_string(char* dst, _format_t* fs, char* s) {
+static int _format_string(char *dst, _format_t *fs, char *s) {
   char buf[512];
   int len = s21_strlen(s);
 
-  if (fs->precision_specified && fs->precision < len) len = fs->precision;
+  if (fs->precision_specified && fs->precision < len)
+    len = fs->precision;
 
   s21_strncpy(buf, s, len);
   buf[len] = '\0';
@@ -620,11 +648,11 @@ static int _format_string(char* dst, _format_t* fs, char* s) {
   return _apply_width(dst, fs, buf);
 }
 
-int s21_sprintf(char* str, const char* format, ...) {
+int s21_sprintf(char *str, const char *format, ...) {
   va_list args;
   va_start(args, format);
 
-  char* start = str;
+  char *start = str;
 
   while (*format) {
     if (*format == '%') {
@@ -642,128 +670,133 @@ int s21_sprintf(char* str, const char* format, ...) {
       int written = 0;
 
       switch (fs.spec) {
-        case 'd':
-        case 'i': {
-          long long val;
-          if (fs.length == 'l')
-            val = va_arg(args, long);
-          else if (fs.length == 'h')
-            val = (short)va_arg(args, int);
-          else
-            val = va_arg(args, int);
+      case 'd':
+      case 'i': {
+        long long val;
+        if (fs.length == 'l')
+          val = va_arg(args, long);
+        else if (fs.length == 'h')
+          val = (short)va_arg(args, int);
+        else
+          val = va_arg(args, int);
 
-          int neg = val < 0;
-          if (neg) val = -val;
+        int neg = val < 0;
+        if (neg)
+          val = -val;
 
-          written = _format_integer(str, &fs, val, neg, 10, 0);
-          break;
-        }
+        written = _format_integer(str, &fs, val, neg, 10, 0);
+        break;
+      }
 
-        case 'f': {
-          long double val;
+      case 'f': {
+        long double val;
 
-          if (fs.length == 'L')
-            val = va_arg(args, long double);
-          else
-            val = va_arg(args, double);
+        if (fs.length == 'L')
+          val = va_arg(args, long double);
+        else
+          val = va_arg(args, double);
 
-          int neg = val < 0;
-          if (neg) val = -val;
+        int neg = val < 0;
+        if (neg)
+          val = -val;
 
-          written = _format_float(str, &fs, (double)val, neg);
-          break;
-        }
+        written = _format_float(str, &fs, (double)val, neg);
+        break;
+      }
 
-        case 'e':
-        case 'E': {
-          long double val;
+      case 'e':
+      case 'E': {
+        long double val;
 
-          if (fs.length == 'L')
-            val = va_arg(args, long double);
-          else
-            val = va_arg(args, double);
+        if (fs.length == 'L')
+          val = va_arg(args, long double);
+        else
+          val = va_arg(args, double);
 
-          int neg = val < 0;
-          if (neg) val = -val;
+        int neg = val < 0;
+        if (neg)
+          val = -val;
 
-          written = _format_exp(str, &fs, (double)val, neg, fs.spec == 'E');
-          break;
-        }
+        written = _format_exp(str, &fs, (double)val, neg, fs.spec == 'E');
+        break;
+      }
 
-        case 'g':
-        case 'G': {
-          long double val;
+      case 'g':
+      case 'G': {
+        long double val;
 
-          if (fs.length == 'L')
-            val = va_arg(args, long double);
-          else
-            val = va_arg(args, double);
+        if (fs.length == 'L')
+          val = va_arg(args, long double);
+        else
+          val = va_arg(args, double);
 
-          int neg = val < 0;
-          if (neg) val = -val;
+        int neg = val < 0;
+        if (neg)
+          val = -val;
 
-          written = _format_g(str, &fs, (double)val, neg, fs.spec == 'G');
-          break;
-        }
+        written = _format_g(str, &fs, (double)val, neg, fs.spec == 'G');
+        break;
+      }
 
-        case 'u': {
-          unsigned long long val;
-          if (fs.length == 'l')
-            val = va_arg(args, unsigned long);
-          else
-            val = va_arg(args, unsigned int);
+      case 'u': {
+        unsigned long long val;
+        if (fs.length == 'l')
+          val = va_arg(args, unsigned long);
+        else
+          val = va_arg(args, unsigned int);
 
-          written = _format_integer(str, &fs, val, 0, 10, 0);
-          break;
-        }
+        written = _format_integer(str, &fs, val, 0, 10, 0);
+        break;
+      }
 
-        case 'o': {
-          unsigned long long val = va_arg(args, unsigned int);
-          written = _format_integer(str, &fs, val, 0, 8, 0);
-          break;
-        }
+      case 'o': {
+        unsigned long long val = va_arg(args, unsigned int);
+        written = _format_integer(str, &fs, val, 0, 8, 0);
+        break;
+      }
 
-        case 'x':
-        case 'X': {
-          unsigned long long val = va_arg(args, unsigned int);
-          written = _format_integer(str, &fs, val, 0, 16, fs.spec == 'X');
-          break;
-        }
+      case 'x':
+      case 'X': {
+        unsigned long long val = va_arg(args, unsigned int);
+        written = _format_integer(str, &fs, val, 0, 16, fs.spec == 'X');
+        break;
+      }
 
-        case 'p': {
-          uintptr_t val = (uintptr_t)va_arg(args, void*);
-          fs.flag_hash = 1;
-          written = _format_integer(str, &fs, val, 0, 16, 0);
-          break;
-        }
+      case 'p': {
+        uintptr_t val = (uintptr_t)va_arg(args, void *);
+        fs.flag_hash = 1;
+        written = _format_integer(str, &fs, val, 0, 16, 0);
+        break;
+      }
 
-        case 'c': {
-          char tmp[2] = {(char)va_arg(args, int), '\0'};
-          written = _apply_width(str, &fs, tmp);
-          break;
-        }
+      case 'c': {
+        char tmp[2] = {(char)va_arg(args, int), '\0'};
+        written = _apply_width(str, &fs, tmp);
+        break;
+      }
 
-        case 's': {
-          char* s = va_arg(args, char*);
-          if (!s) s = "(null)";
-          written = _format_string(str, &fs, s);
-          break;
-        }
+      case 's': {
+        char *s = va_arg(args, char *);
+        if (!s)
+          s = "(null)";
+        written = _format_string(str, &fs, s);
+        break;
+      }
 
-        case 'n': {
-          int* ptr = va_arg(args, int*);
-          *ptr = str - start;
-          break;
-        }
+      case 'n': {
+        int *ptr = va_arg(args, int *);
+        *ptr = str - start;
+        break;
+      }
 
-        case '%': {
-          *str++ = '%';
-          continue;
-        }
+      case '%': {
+        *str++ = '%';
+        continue;
+      }
 
-        default:
-          *str++ = fs.spec;
-          continue;
+      default:
+        *str++ = fs.spec;
+        continue;
       }
 
       str += written;
@@ -780,11 +813,11 @@ int s21_sprintf(char* str, const char* format, ...) {
 }
 
 typedef struct {
-  const char* s;
-  const char* const start;
-  const char* f;
-  char* buffer;
-  const char* lim_s;
+  const char *s;
+  const char *const start;
+  const char *f;
+  char *buffer;
+  const char *lim_s;
   int count;
   int stop;
   int spec;
@@ -808,7 +841,7 @@ static int _hex_to_digit(char c) {
   return digit;
 }
 
-static int _check_sign(Parser_state* state) {
+static int _check_sign(Parser_state *state) {
   int sign = 1;
   if (*state->lim_s == '-' || *state->lim_s == '+') {
     sign = (*state->lim_s == '-') ? -1 : 1;
@@ -817,7 +850,7 @@ static int _check_sign(Parser_state* state) {
   return sign;
 }
 
-static int _check_base(Parser_state* state, int* status) {
+static int _check_base(Parser_state *state, int *status) {
   int base = 10;
   if (state->spec == 'i') {
     if (*state->lim_s == '0' &&
@@ -854,7 +887,7 @@ static int _check_base(Parser_state* state, int* status) {
   return base;
 };
 
-static void _check_width(Parser_state* state) {
+static void _check_width(Parser_state *state) {
   int width = 0, digit = 0;
   while ((digit = _hex_to_digit(*state->f)) < 10) {
     width = width * 10 + digit;
@@ -863,59 +896,61 @@ static void _check_width(Parser_state* state) {
   state->width = width;
 }
 
-static void _record_int(Parser_state* state, unsigned long* value, int* sign) {
+static void _record_int(Parser_state *state, unsigned long *value, int *sign) {
   if (state->spec == 'o' || state->spec == 'u' || state->spec == 'x' ||
       state->spec == 'X') {
     if (state->length_mod == 'h') {
-      unsigned short* ptr = va_arg(state->args, unsigned short*);
+      unsigned short *ptr = va_arg(state->args, unsigned short *);
       *ptr = *sign * *value;
     } else if (state->length_mod == 'l') {
-      unsigned long* ptr = va_arg(state->args, unsigned long*);
+      unsigned long *ptr = va_arg(state->args, unsigned long *);
       *ptr = *sign * *value;
     } else {
-      unsigned int* ptr = va_arg(state->args, unsigned int*);
+      unsigned int *ptr = va_arg(state->args, unsigned int *);
       *ptr = *sign * *value;
     }
   } else if (state->spec == 'd' || state->spec == 'i') {
     if (state->length_mod == 'h') {
-      short* ptr = va_arg(state->args, short*);
+      short *ptr = va_arg(state->args, short *);
       *ptr = *sign * *value;
     } else if (state->length_mod == 'l') {
-      long* ptr = va_arg(state->args, long*);
+      long *ptr = va_arg(state->args, long *);
       *ptr = *sign * *value;
     } else {
-      int* ptr = va_arg(state->args, int*);
+      int *ptr = va_arg(state->args, int *);
       *ptr = *sign * *value;
     }
   } else if (state->spec == 'p') {
-    void** ptr = va_arg(state->args, void**);
-    *ptr = (void*)(*sign * *value);
+    void **ptr = va_arg(state->args, void **);
+    *ptr = (void *)(*sign * *value);
   }
 }
 
-static void _record_float(Parser_state* state, long double* value) {
+static void _record_float(Parser_state *state, long double *value) {
   if (state->length_mod == 'L') {
-    long double* ptr = va_arg(state->args, long double*);
+    long double *ptr = va_arg(state->args, long double *);
     *ptr = *value;
     // TODO по заданию 'l' не применяется к float, делаем для double - нужно
     // добавить тест } else if (state->length_mod == 'l') {
     //   double* ptr = va_arg(state->args, double*);
     //   *ptr = *value;
   } else {
-    float* ptr = va_arg(state->args, float*);
+    float *ptr = va_arg(state->args, float *);
     *ptr = *value;
   }
 }
 
-static int _initial_setup(Parser_state* state) {
+static int _initial_setup(Parser_state *state) {
   if (state->spec != 'c') {
-    while (_is_space(*state->s)) state->s++;
+    while (_is_space(*state->s))
+      state->s++;
   }
 
   int len = s21_strlen(state->s);
   if (len == 0) {
     state->stop = 1;
-    if (state->count == 0) state->is_EOF = 1;
+    if (state->count == 0)
+      state->is_EOF = 1;
   } else {
     if (state->spec == 'c' && state->width == 0) {
       state->width = 1;
@@ -930,8 +965,9 @@ static int _initial_setup(Parser_state* state) {
   return len;
 }
 
-static void _parse_int(Parser_state* state) {
-  if (!_initial_setup(state)) return;
+static void _parse_int(Parser_state *state) {
+  if (!_initial_setup(state))
+    return;
   unsigned long value = 0;
   int success = 0, digit = 0;
   int sign = _check_sign(state);
@@ -954,8 +990,9 @@ static void _parse_int(Parser_state* state) {
   }
 }
 
-static void _parse_float(Parser_state* state) {
-  if (!_initial_setup(state)) return;
+static void _parse_float(Parser_state *state) {
+  if (!_initial_setup(state))
+    return;
   long double value = 0.0, digit = 0.0;
   int success = 0;
   int sign = _check_sign(state);
@@ -1005,16 +1042,17 @@ static void _parse_float(Parser_state* state) {
   }
 }
 
-static void _parse_char(Parser_state* state) {
-  if (!_initial_setup(state)) return;
+static void _parse_char(Parser_state *state) {
+  if (!_initial_setup(state))
+    return;
   if (!state->suppress) {
     if (state->length_mod == 'l') {
-      wchar_t* ptr = va_arg(state->args, wchar_t*);
+      wchar_t *ptr = va_arg(state->args, wchar_t *);
       while (*state->lim_s != '\0') {
         *ptr++ = *state->lim_s++;
       }
     } else {
-      char* ptr = va_arg(state->args, char*);
+      char *ptr = va_arg(state->args, char *);
       while (*state->lim_s != '\0') {
         *ptr++ = *state->lim_s++;
       }
@@ -1024,17 +1062,18 @@ static void _parse_char(Parser_state* state) {
   state->s += state->width;
 }
 
-static void _parse_str(Parser_state* state) {
-  if (!_initial_setup(state)) return;
+static void _parse_str(Parser_state *state) {
+  if (!_initial_setup(state))
+    return;
   if (!state->suppress) {
     if (state->length_mod == 'l') {
-      wchar_t* ptr = va_arg(state->args, wchar_t*);
+      wchar_t *ptr = va_arg(state->args, wchar_t *);
       while (*state->lim_s != '\0' && !_is_space(*state->lim_s)) {
         *ptr++ = *state->lim_s++;
       }
       *ptr = L'\0';
     } else {
-      char* ptr = va_arg(state->args, char*);
+      char *ptr = va_arg(state->args, char *);
       while (*state->lim_s != '\0' && !_is_space(*state->lim_s)) {
         *ptr++ = *state->lim_s++;
       }
@@ -1049,47 +1088,47 @@ static void _parse_str(Parser_state* state) {
   state->s += state->lim_s - state->buffer;
 }
 
-static void _parse_count(Parser_state* state) {
-  int* ptr = va_arg(state->args, int*);
+static void _parse_count(Parser_state *state) {
+  int *ptr = va_arg(state->args, int *);
   *ptr = state->s - state->start;
 }
 
-static void _call_parser(Parser_state* state) {
+static void _call_parser(Parser_state *state) {
   switch (state->spec) {
-    case 'd':
-    case 'i':
-    case 'o':
-    case 'u':
-    case 'x':
-    case 'X':
-    case 'p':
-      _parse_int(state);
-      break;
-    case 'e':
-    case 'E':
-    case 'f':
-    case 'g':
-    case 'G':
-      _parse_float(state);
-      break;
-    case 'c':
-      _parse_char(state);
-      break;
-    case 's':
-      _parse_str(state);
-      break;
-    case 'n':
-      _parse_count(state);
-      break;
-    default:
-      fprintf(stderr, "unknown conversion type character ‘%c’ in format\n",
-              state->spec);
-      state->stop = 1;
-      break;
+  case 'd':
+  case 'i':
+  case 'o':
+  case 'u':
+  case 'x':
+  case 'X':
+  case 'p':
+    _parse_int(state);
+    break;
+  case 'e':
+  case 'E':
+  case 'f':
+  case 'g':
+  case 'G':
+    _parse_float(state);
+    break;
+  case 'c':
+    _parse_char(state);
+    break;
+  case 's':
+    _parse_str(state);
+    break;
+  case 'n':
+    _parse_count(state);
+    break;
+  default:
+    fprintf(stderr, "unknown conversion type character ‘%c’ in format\n",
+            state->spec);
+    state->stop = 1;
+    break;
   }
 }
 
-int s21_sscanf(const char* str, const char* format, ...) {
+int s21_sscanf(const char *str, const char *format, ...) {
   Parser_state state = {.s = str, .start = str, .f = format};
   state.buffer = calloc(s21_strlen(str) + 1, sizeof(char));
   if (state.buffer == S21_NULL) {
@@ -1104,8 +1143,10 @@ int s21_sscanf(const char* str, const char* format, ...) {
       state.f++;
       if (*state.s != '%') {
         state.stop = 1;
-        while (_is_space(*state.s)) state.s++;
-        if (*state.s == '\0') state.is_EOF = 1;
+        while (_is_space(*state.s))
+          state.s++;
+        if (*state.s == '\0')
+          state.is_EOF = 1;
       }
       state.s++;
     } else if (*state.f == '%') {
@@ -1121,15 +1162,93 @@ int s21_sscanf(const char* str, const char* format, ...) {
       state.spec = *state.f;
       _call_parser(&state);
     } else if (_is_space(*state.f)) {
-      while (_is_space(*state.s)) state.s++;
+      while (_is_space(*state.s))
+        state.s++;
     } else {
-      if (*state.s != *state.f) state.stop = 1;
+      if (*state.s != *state.f)
+        state.stop = 1;
       state.s++;
     }
   }
 
-  if (state.count == 0 && state.is_EOF == 1) state.count = -1;
+  if (state.count == 0 && state.is_EOF == 1)
+    state.count = -1;
   va_end(state.args);
   free(state.buffer);
   return state.count;
+}
+
+char *s21_strchr(const char *str, int c) {
+  char *result = S21_NULL;
+  if (!str)
+    return result;
+
+  unsigned char uc = (unsigned char)c;
+  while (*str && (unsigned char)*str != uc)
+    str++;
+  if ((unsigned char)*str == uc)
+    result = (char *)str;
+
+  return result;
+}
+
+char *s21_strstr(const char *haystack, const char *needle) {
+  char *result = S21_NULL;
+  if (!haystack || !needle)
+    return result;
+  if (*needle == '\0')
+    return (char *)haystack;
+
+  s21_size needle_len = s21_strlen(needle);
+  s21_size haystack_len = s21_strlen(haystack);
+  if (needle_len > haystack_len)
+    return result;
+
+  for (s21_size i = 0; i <= haystack_len - needle_len && !result; i++) {
+    s21_size j = 0;
+    while (j < needle_len && haystack[i + j] == needle[j])
+      j++;
+    if (j == needle_len)
+      result = (char *)(haystack + i);
+  }
+
+  return result;
+}
+
+char *s21_strtok(char *str, const char *delim) {
+  static char *last_token = S21_NULL;
+  char *result = S21_NULL;
+
+  if (str)
+    last_token = str;
+  if (last_token && *last_token) {
+    byte delim_table[256] = {0};
+    if (delim) {
+      for (s21_size i = 0; delim[i]; i++)
+        delim_table[(byte)delim[i]] = 1;
+    }
+
+    char *token_start = last_token;
+    while (*token_start && delim_table[(byte)*token_start])
+      token_start++;
+
+    if (*token_start) {
+      char *token_end = token_start;
+      while (*token_end && !delim_table[(byte)*token_end])
+        token_end++;
+
+      if (*token_end) {
+        *token_end = '\0';
+        last_token = token_end + 1;
+      } else {
+        last_token = S21_NULL;
+      }
+
+      result = token_start;
+    } else {
+      last_token = S21_NULL;
+    }
+  }
+
+  return result;
 }
