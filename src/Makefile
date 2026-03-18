@@ -22,7 +22,7 @@ TEST_EXEC = $(TARGET_DIR)/s21_string_test
 
 .PHONY: all clean start
 
-all: $(TEST_EXEC)
+all: s21_string.a
 
 s21_string.a: $(LIB_A)
 
