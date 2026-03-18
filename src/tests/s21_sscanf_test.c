@@ -853,19 +853,20 @@ START_TEST(test_sscanf_EOF_and_positive_count) {
 END_TEST
 
 START_TEST(test_sscanf_char_with_width) {
-  char base_buf[10] = {0}, s21_buf[10] = {0};
+  char base_buf[30] = {0}, s21_buf[30] = {0};
   int base_res, s21_res;
 
   base_res = sscanf("123 hello", "%7c", base_buf);
   s21_res = s21_sscanf("123 hello", "%7c", s21_buf);
   ck_assert_int_eq(base_res, s21_res);
-  ck_assert_str_eq(base_buf, base_buf);
+  ck_assert_str_eq(base_buf, s21_buf);
+  memset(base_buf, 0, sizeof(base_buf));
+  memset(s21_buf, 0, sizeof(s21_buf));
 
-  base_buf[0] = s21_buf[0] = '\0';
   base_res = sscanf("123 hello", "%20c", base_buf);
   s21_res = s21_sscanf("123 hello", "%20c", s21_buf);
   ck_assert_int_eq(base_res, s21_res);
-  ck_assert_str_eq(base_buf, base_buf);
+  ck_assert_str_eq(base_buf, s21_buf);
 }
 END_TEST
 
