@@ -18,6 +18,9 @@ TEST_OBJECTS = $(patsubst $(TESTS_DIR)/%.c, $(TESTS_DIR)/%.o, $(TEST_SOURCES))
 LIB_OBJ = $(TARGET_DIR)/s21_string.o
 LIB_A = $(TARGET_DIR)/s21_string.a
 
+LIB_OBJ_T = $(TARGET_DIR)/gcov_s21_string.o
+LIB_A_T = $(TARGET_DIR)/gcov_s21_string.a
+
 TEST_EXEC = $(TARGET_DIR)/s21_string_test
 
 .PHONY: all clean start
@@ -34,12 +37,21 @@ $(COVERAGE_DIR):
 	mkdir -p $@
 
 $(LIB_OBJ): s21_string.c | $(TARGET_DIR)
-	$(CC) --coverage $(CFLAGS)  -c $< -o $@
+	$(CC) $(CFLAGS)  -c $< -o $@
 
 $(LIB_A): $(LIB_OBJ)
 	ar rcs $@ $^
 	cp $(LIB_A) ./.
 	cp $(LIB_A) ./libs21_string.a
+
+
+$(LIB_OBJ_T): s21_string.c | $(TARGET_DIR)
+	$(CC) --coverage $(CFLAGS)  -c $< -o $@
+
+$(LIB_A_T): $(LIB_OBJ_T)
+	ar rcs $@ $^
+	cp $(LIB_A_T) ./gcov_s21_string.o
+	cp $(LIB_A_T) ./libgcov_s21_string.a
 
 $(TESTS_DIR)/%.o: $(TESTS_DIR)/%.c | $(TARGET_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -47,14 +59,14 @@ $(TESTS_DIR)/%.o: $(TESTS_DIR)/%.c | $(TARGET_DIR)
 $(TARGET_DIR)/s21_string_tests.o: $(MAIN_TEST) | $(TARGET_DIR)
 	$(CC) $(CFLAGS)  -c $< -o $@ 
 
-$(TEST_EXEC): $(TARGET_DIR)/s21_string_tests.o $(TEST_OBJECTS) $(LIB_A)
+$(TEST_EXEC): $(TARGET_DIR)/s21_string_tests.o $(TEST_OBJECTS) $(LIB_A_T)
 	$(CC) $(CFLAGS) $(LDFLAGS) $^ $(LIBS) -o $@
 	chmod +x $@
 
 test: $(TEST_EXEC)
 	./$(TEST_EXEC)
 
-gcov_report: rebuild | $(COVERAGE_DIR)
+gcov_report: clean $(TEST_EXEC) | $(COVERAGE_DIR)
 	./$(TEST_EXEC)
 	gcovr -r . --object-directory=../build/ --html --html-details -o $(COVERAGE_DIR)/coverage.html
 
