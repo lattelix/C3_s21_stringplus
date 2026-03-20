@@ -272,6 +272,110 @@ START_TEST(test_combined_all) {
 }
 END_TEST
 
+START_TEST(test_zero_precision_and_value) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  int r1 = s21_sprintf(b1, "%.0d", 0);
+  int r2 = sprintf(b2, "%.0d", 0);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_large_frac) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  int r1 = s21_sprintf(b1, "%.1f", 1.999);
+  int r2 = sprintf(b2, "%.1f", 1.999);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_float_f_negative) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  double val = -123.456789;
+
+  int r1 = s21_sprintf(b1, "%.3f", val);
+  int r2 = sprintf(b2, "%.3f", val);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_float_f_and_flag_space) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  double val = 123.456789;
+
+  int r1 = s21_sprintf(b1, "% .3f", val);
+  int r2 = sprintf(b2, "% .3f", val);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_float_e_E_negative) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  double val = -123.456789;
+
+  int r1 = s21_sprintf(b1, "%e %E", val, val);
+  int r2 = sprintf(b2, "%e %E", val, val);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_float_e_E_flags_plus_and_space) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  double val = 123.456789;
+
+  int r1 = s21_sprintf(b1, "%+e % E", val, val);
+  int r2 = sprintf(b2, "%+e % E", val, val);
+
+  ck_assert_int_eq(r1, r2);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_float_g_G_negative) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  double val = -0.000012345;
+
+  s21_sprintf(b1, "%g %G", val, val);
+  sprintf(b2, "%g %G", val, val);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
+START_TEST(test_float_g_G_and_flag_space) {
+  char b1[100] = {0};
+  char b2[100] = {0};
+
+  double val = 0.000012345;
+
+  s21_sprintf(b1, "% g % G", val, val);
+  sprintf(b2, "% g % G", val, val);
+  ck_assert_str_eq(b1, b2);
+}
+END_TEST
+
 Suite* suite_s21_sprintf(void) {
   Suite* s = suite_create("s21_sprintf");
   TCase* tc = tcase_create("Core");
@@ -300,6 +404,15 @@ Suite* suite_s21_sprintf(void) {
   tcase_add_test(tc, test_length_L_exp_and_g);
 
   tcase_add_test(tc, test_combined_all);
+
+  tcase_add_test(tc, test_zero_precision_and_value);
+  tcase_add_test(tc, test_large_frac);
+  tcase_add_test(tc, test_float_f_negative);
+  tcase_add_test(tc, test_float_f_and_flag_space);
+  tcase_add_test(tc, test_float_e_E_negative);
+  tcase_add_test(tc, test_float_e_E_flags_plus_and_space);
+  tcase_add_test(tc, test_float_g_G_negative);
+  tcase_add_test(tc, test_float_g_G_and_flag_space);
 
   suite_add_tcase(s, tc);
   return s;

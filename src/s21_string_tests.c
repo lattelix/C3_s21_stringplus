@@ -8,6 +8,7 @@ Suite* suite_s21_memset(void);
 Suite* suite_s21_strncat(void);
 Suite* suite_s21_strchr(void);
 Suite* suite_s21_strstr(void);
+Suite* suite_s21_strrchr(void);
 Suite* suite_s21_strtok(void);
 Suite* suite_s21_strncmp(void);
 Suite* suite_s21_strncpy(void);
@@ -31,6 +32,7 @@ int main(void) {
   srunner_add_suite(sr, suite_s21_memset());
   srunner_add_suite(sr, suite_s21_strncat());
   srunner_add_suite(sr, suite_s21_strchr());
+  srunner_add_suite(sr, suite_s21_strrchr());
   srunner_add_suite(sr, suite_s21_strstr());
   srunner_add_suite(sr, suite_s21_strtok());
   srunner_add_suite(sr, suite_s21_strncmp());
