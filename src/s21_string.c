@@ -1,6 +1,5 @@
 #include "s21_string.h"
 
-#include <math.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -815,7 +814,6 @@ static int _check_base(Parser_state* state, int* status) {
       state->lim_s++;
       *status = 1;
     }
-
   } else if (state->spec == 'x' || state->spec == 'X' || state->spec == 'p') {
     base = 16;
     if (*state->lim_s == '0' &&
@@ -823,10 +821,8 @@ static int _check_base(Parser_state* state, int* status) {
       state->lim_s += 2;
       *status = 1;
     }
-
   } else if (state->spec == 'o') {
     base = 8;
-
   } else if (s21_strchr("eEfgG", state->spec) != S21_NULL) {
     if (*state->lim_s == '0' &&
         (*(state->lim_s + 1) == 'x' || *(state->lim_s + 1) == 'X')) {
@@ -936,6 +932,12 @@ static void _parse_int(Parser_state* state) {
   }
 }
 
+static double _pow(int base, s21_size exp) {
+  double result = 1.0;
+  for (s21_size i = 0; i < exp; i++) result *= base;
+  return result;
+}
+
 static void _parse_float(Parser_state* state) {
   if (!_initial_setup(state)) return;
   long double value = 0.0, digit = 0.0;
@@ -972,9 +974,9 @@ static void _parse_float(Parser_state* state) {
         state->lim_s++;
       }
       if (base == 16)
-        value = exp_sign == -1 ? value / pow(2, exp) : value * pow(2, exp);
+        value = exp_sign == -1 ? value / _pow(2, exp) : value * _pow(2, exp);
       else
-        value = exp_sign == -1 ? value / pow(10, exp) : value * pow(10, exp);
+        value = exp_sign == -1 ? value / _pow(10, exp) : value * _pow(10, exp);
     }
     if (!state->suppress) {
       value *= sign;
@@ -1036,8 +1038,7 @@ static void _parse_count(Parser_state* state) {
   *ptr = state->s - state->start;
 }
 
-static int _call_parser(Parser_state* state) {
-  int status = 0;
+static void _call_parser(Parser_state* state) {
   switch (state->spec) {
     case 'd':
     case 'i':
@@ -1065,17 +1066,20 @@ static int _call_parser(Parser_state* state) {
       _parse_count(state);
       break;
     default:
+      fprintf(stderr, "unknown conversion type character ‘%c’ in format\n",
+              state->spec);
       state->stop = 1;
-      status = -1;
       break;
   }
-  return status;
 }
 
 int s21_sscanf(const char* str, const char* format, ...) {
   Parser_state state = {.s = str, .start = str, .f = format};
   state.buffer = calloc(s21_strlen(str) + 1, sizeof(char));
-  if (state.buffer == S21_NULL) return -1;
+  if (state.buffer == S21_NULL) {
+    fprintf(stderr, "Memory allocation failed\n");
+    return -1;
+  }
 
   va_start(state.args, format);
   for (; !state.stop && *state.f != '\0'; state.f++) {
@@ -1099,7 +1103,7 @@ int s21_sscanf(const char* str, const char* format, ...) {
         state.length_mod = *state.f++;
       }
       state.spec = *state.f;
-      if (_call_parser(&state) != 0) state.stop = 1;
+      _call_parser(&state);
     } else if (_is_space(*state.f)) {
       while (_is_space(*state.s)) state.s++;
     } else {

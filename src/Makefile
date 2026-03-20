@@ -23,7 +23,7 @@ LIB_A_T = $(TARGET_DIR)/gcov_s21_string.a
 
 TEST_EXEC = $(TARGET_DIR)/s21_string_test
 
-.PHONY: all clean start
+.PHONY: all clean test gcov_report
 
 all: s21_string.a
 
@@ -71,7 +71,7 @@ gcov_report: clean $(TEST_EXEC) | $(COVERAGE_DIR)
 	gcovr -r . --object-directory=../build/ --html --html-details -o $(COVERAGE_DIR)/coverage.html
 
 clean:
-	rm -f $(TESTS_DIR)/*.o $(TARGET_DIR)/* $(TESTS_DIR)/*.gc* *.html *.css $(TEST_EXEC) $(COVERAGE_DIR)/*
+	rm -f $(TESTS_DIR)/*.o $(TARGET_DIR)/* $(TESTS_DIR)/*.gc* *.html *.css $(TEST_EXEC) $(COVERAGE_DIR)/* *.o *.a
 
 format:
 	cp ../materials/linters/.clang-format .
