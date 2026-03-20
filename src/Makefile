@@ -50,7 +50,7 @@ $(LIB_OBJ_T): s21_string.c | $(TARGET_DIR)
 
 $(LIB_A_T): $(LIB_OBJ_T)
 	ar rcs $@ $^
-	cp $(LIB_A_T) ./gcov_s21_string.o
+	cp $(LIB_A_T) ./gcov_s21_string.a
 	cp $(LIB_A_T) ./libgcov_s21_string.a
 
 $(TESTS_DIR)/%.o: $(TESTS_DIR)/%.c | $(TARGET_DIR)
@@ -65,8 +65,8 @@ $(TEST_EXEC): $(TARGET_DIR)/s21_string_tests.o $(TEST_OBJECTS) $(LIB_A_T)
 
 test: $(TEST_EXEC)
 	./$(TEST_EXEC)
-
-gcov_report: clean $(TEST_EXEC) | $(COVERAGE_DIR)
+#TODO добавил all, потому что при формировании репорта базовая библиотека должна остаться, имхо)
+gcov_report: clean all $(TEST_EXEC) | $(COVERAGE_DIR)
 	./$(TEST_EXEC)
 	gcovr -r . --object-directory=../build/ --html --html-details -o $(COVERAGE_DIR)/coverage.html
 
@@ -80,5 +80,5 @@ format:
 
 check:
 	cppcheck --enable=All *.c *.h ./tests/*.c
-
-rebuild: clean all $(TEST_EXEC)
+#TODO убрал тесты, потому что rebuild - пересборка проекта, а цель проекта - библиотека
+rebuild: clean all
